@@ -226,6 +226,12 @@ aside#panel::-webkit-scrollbar-thumb,#key::-webkit-scrollbar-thumb{background:#4
   aside h2{font-size:20px}
   #legend{display:none}
 }
+.spinbtn{position:absolute;right:12px;bottom:12px;z-index:3;display:flex;align-items:center;gap:6px;min-height:34px;padding:6px 12px 6px 9px;background:rgba(11,20,51,.86);color:var(--ink);border:1px solid var(--line);border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.spinbtn:hover{border-color:var(--teal)}
+.spinbtn:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.spinbtn svg{width:16px;height:16px;flex:none}
+.spinbtn .ion{display:none}.spinbtn[aria-pressed="true"] .ion{display:inline}.spinbtn[aria-pressed="true"] .ioff{display:none}
+@media(max-width:900px){.spinbtn{right:8px;bottom:8px;font-size:12px;min-height:32px;padding:5px 10px 5px 8px}}
 @media(prefers-reduced-motion:reduce){.rail.peek button,.readmore .rmchev,.coachhead .cube,.tut .mv{animation:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -254,7 +260,7 @@ aside#panel::-webkit-scrollbar-thumb,#key::-webkit-scrollbar-thumb{background:#4
 <g class="st pan"><g class="mv slide"><path d="M220 32l24 13v28l-24 13-24-13V45zM196 45l24 13 24-13M220 58v28" fill="none" stroke="#4fc1c6" stroke-width="2.2" stroke-linejoin="round"/></g></g>
 <g class="st zoom"><g class="mv grow"><path d="M220 32l24 13v28l-24 13-24-13V45zM196 45l24 13 24-13M220 58v28" fill="none" stroke="#4fc1c6" stroke-width="2.2" stroke-linejoin="round"/></g></g>
 </svg>
-<p class="tcap" id="tcap" aria-live="polite"></p><button class="coachok" id="coachok" type="button">Got it</button><p class="ckeys" id="ckeys">Tip: press <kbd>&larr;</kbd> <kbd>&rarr;</kbd> to move between scenes.</p></div></div><div id="legend"></div><button class="readmore" id="readmore" type="button" aria-label="Scroll down to read about this scene"><span class="rmchev" aria-hidden="true">&#9662;</span><span id="rmtext">Read about this scene</span></button><details id="key" open><summary><span class="ktitle">Device icons</span><span class="ktoggle"><span class="khide">Hide</span><span class="kshow">Show</span><span class="kchev" aria-hidden="true">&#9662;</span></span></summary><ul id="keylist"></ul></details></div>
+<p class="tcap" id="tcap" aria-live="polite"></p><button class="coachok" id="coachok" type="button">Got it</button><p class="ckeys" id="ckeys">Tip: press <kbd>&larr;</kbd> <kbd>&rarr;</kbd> to move between scenes.</p></div></div><div id="legend"></div><button class="readmore" id="readmore" type="button" aria-label="Scroll down to read about this scene"><span class="rmchev" aria-hidden="true">&#9662;</span><span id="rmtext">Read about this scene</span></button><details id="key" open><summary><span class="ktitle">Device icons</span><span class="ktoggle"><span class="khide">Hide</span><span class="kshow">Show</span><span class="kchev" aria-hidden="true">&#9662;</span></span></summary><ul id="keylist"></ul></details><button class="spinbtn" id="spinbtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4h-4"/></svg><span class="ion">Stop spinning</span><span class="ioff">Spin the tower</span></button></div>
   <aside id="panel" aria-live="polite">
     <div class="kicker" id="kicker"></div>
     <h2 id="title"></h2>
@@ -262,7 +268,7 @@ aside#panel::-webkit-scrollbar-thumb,#key::-webkit-scrollbar-thumb{background:#4
     <div id="body"></div>
     <div id="card"></div>
     <div id="err"></div>
-    <p class="note" id="datanote">Data: Google's public Spanner network digital twin sample (1,000 devices). The backup scenes run on a staged copy of its links, with backup pairs, loads and second uplinks added for the demo, as the Where backup runs out scene describes. Built with Kineviz.gl.</p>
+    <p class="note" id="datanote">Data: Google's public Spanner network digital twin sample (1,000 devices). The outage and backup scenes run on a staged copy of its links, with backup pairs, loads and second uplinks added for the demo. Built with Kineviz.gl.</p>
     <div class="nav"><span class="keyhint" id="keyhint">Use <kbd id="kL" aria-hidden="true">&larr;</kbd> <kbd id="kR" aria-hidden="true">&rarr;</kbd> on your keyboard to move between scenes</span><div class="acts" id="acts"></div><button class="btn ghost" id="prev">Previous</button><button class="btn" id="next">Next</button></div>
   </aside>
 </main>
@@ -6604,7 +6610,10 @@ async function placeNodes(){
 }
 const TILT = 0.45;
 function tilt(){ try{ const v = api.camera.getViewState(); api.camera.setViewState({...v, rotation:{x:TILT, y:(v.rotation&&v.rotation.y)||0, z:0}}); }catch(e){} }
-let flowIds = null;
+let flowIds = null, spinPref = true, spinning = false;
+function syncSpin(){ const b=document.getElementById('spinbtn'); if(b) b.setAttribute('aria-pressed', spinning?'true':'false'); }
+function setSpin(on){ spinning = !!on; try{ api && api.camera.setAutoRotate(spinning, 0.0015); }catch(e){} syncSpin(); }
+document.getElementById('spinbtn').onclick = () => { if(!api) return; spinPref = !spinning; setSpin(spinPref); };
 function ambient(){
   /* the tower slowly turns, traffic flows up the uplinks, and the core backbone glows */
   try{
@@ -6612,12 +6621,13 @@ function ambient(){
     api.animations.edgeFlow(flowIds, {speed:0.6, intensity:1, color:[0.45, 0.85, 1.0]});
     api.animations.edgeGlow(G.edges.filter(e => e.relationship === 'CORE_MESH').map(e => e.id), {intensity:0.8});
     api.animations.nodeBreathe(ids.filter(id => tierOf(id) === 0), {amplitude:0.6});
-    api.camera.setAutoRotate(true, 0.0015);
   }catch(e){}
+  setSpin(spinPref);
 }
 async function reset(){
   try { if (typeof clearKeyPick==='function' && keyCat) clearKeyPick(); } catch(e){}
-  try { api.animations.stopAll(); api.camera.setAutoRotate(false); } catch(e){}
+  try { api.animations.stopAll(); } catch(e){}
+  setSpin(false);
   spotRipple = null; try { api.emphasis.restore(); } catch(e){} try { api.selection.clear(); } catch(e){}
   try { api.emphasis.clearPathHighlight && api.emphasis.clearPathHighlight(); } catch(e){}
   await api.style.clearEdgeStyles();
@@ -6654,11 +6664,11 @@ const PARTS = [
   sel:()=>tierIds(3), what:'Edge sites and servers', show:async()=>{layers(['base']);}},
  {key:'slice', name:'A slice: one region', text:()=>`Each region is one data center with about 100 devices spread over all four rings. Region A, lit here, is ${esc(DC_OF[REGION_EX]||'its data center')}. The labels around the second ring name the ten regions. Regions ${offList} are the ones the inventory marks as switched off.`,
   sel:()=>ids.filter(id=>N.get(id).region===REGION_EX), what:'Region A devices', show:async()=>{layers(['base']);}},
- {key:'uplinks', name:'Lines between rings: uplinks', text:()=>`${fmt(S.stagedUplinks)} uplinks. Each device connects to one or two devices on the ring above, inside its own region. Google's sample links devices in every direction rather than as a tree, so ${fmt(S.stagedFromGoogle)} uplinks are Google's own links and the other ${fmt(S.stagedUplinks-S.stagedFromGoogle)} are staged for the failover scenes. ${fmt(S.singleHomed)} devices have only one uplink, which is what makes single points of failure.`,
+ {key:'uplinks', name:'Lines between rings: uplinks', text:()=>`${fmt(S.stagedUplinks)} uplinks. Each device connects to one or two devices on the ring above, inside its own region. Google's sample links devices in every direction rather than as a tree, so ${fmt(S.stagedFromGoogle)} uplinks are Google's own links and the other ${fmt(S.stagedUplinks-S.stagedFromGoogle)} are staged for the outage and backup scenes. ${fmt(S.singleHomed)} devices have only one uplink, which is what makes single points of failure.`,
   show:async()=>{layers(['base','nomesh']);}},
  {key:'motion', name:'Moving dots, glow and pulse', text:()=>`The dots moving along the uplinks mark them as live connections between the tiers. They are not measured traffic: the sample has no traffic volumes. The glow on the backbone, the pulse on the core routers and the slow turn are there to draw the eye and carry no data.`,
   show:async()=>{layers(['base']);}},
- {key:'marks', name:'Size, color and icon', text:()=>`Size and color show the tier, larger toward the core. The icon shows the device type, and the Device icons key names each one. The sample gives each device a type, and the demo groups the types into the four tiers. In later scenes the colors change to show segments, faults, inventory problems and outages.`,
+ {key:'marks', name:'Size, color and icon', text:()=>`Size and color show the tier, larger toward the core. The icon shows the device type, and the Device icons key names each one. The sample gives each device a type, and the demo groups the types into the four tiers. In later scenes the colors change to show an outage and the backups that cover it.`,
   show:async()=>{layers(['base']);}},
 ];
 const N_TYPE = {}; for (const id of ids){const t=N.get(id).type; N_TYPE[t]=(N_TYPE[t]||0)+1;}
@@ -6685,103 +6695,32 @@ async function showPart(k, reveal){
   }
 }
 const SCENES = [
- {act:'Act 1 · The twin', tab:'Why a twin', title:'A model of the network you can break safely',
-  lead:'This demo loads Google\'s public Spanner network twin sample into Kineviz.gl to show what a network digital twin is for: seeing the network, finding what is wrong with it, and testing a failure before it happens.',
-  body:()=>`<div class="figs">${fig(fmt(S.entities),'devices')}${fig(fmt(S.googleLinks),'links in the sample')}${fig(fmt(S.faults),'fault records')}</div>
-  <p>The network is drawn as a tower. The core backbone is the ring on top, and each tier below it is a wider ring: aggregation, then access, then cell sites and servers at the base. Each region owns the same slice of every ring, so its uplinks run straight down the slice, with traffic flowing along them. Turn the tower with a right-click drag, or a two-finger drag on a touch screen, and click or tap any device to see its record.</p>`,
+ {act:'Act 1 · The twin', tab:'Why a twin', title:'No one knows who goes dark until a router fails',
+  lead:'When a router fails, no one can say in advance which customers lose service or whether a backup can carry the load. Today the answer comes during the outage, when it costs the most.',
+  body:()=>`<div class="figs">${fig(fmt(S.entities),'devices')}${fig(fmt(S.googleLinks),'links in the sample')}${fig(fmt(S.pairs),'backup router pairs','grn')}</div>
+  <p>A twin is a copy of the network you can break safely: switch a device off, see what goes dark, and test the fix before buying anything. This one runs Google's public Spanner sample in Kineviz.gl.</p>
+  <p class="note">Turn the tower with a right-click drag, or two fingers on a touch screen. Click or tap a device to see its record.</p>`,
   run: async()=>{await paint(id=>TIERC[tierOf(id)]); setLegend(TIERN.map((n,i)=>[TIERC[i],n])); await api.camera.flyToAll(); ambient();}},
  {act:'Act 1 · The twin', tab:'How to read it', title:'How to read the tower', parts:true,
   lead:'Next walks through each part of the tower in turn, or pick one to light it up and see what it stands for in the data.',
   body:()=>`<div class="btns parts">${PARTS.map(p=>`<button class="btn ghost" data-part="${p.key}" aria-pressed="${p.key===part}">${esc(p.name)}</button>`).join('')}</div>
   <p id="partText" class="parttext"></p>`,
   run: async()=>{await api.camera.flyToAll(); ambient(); await showPart(part);}},
- {act:'Act 1 · The twin', tab:'Whole network', title:'Seven network segments, four tiers',
-  lead:'Every device belongs to one segment, from radio access to cloud infrastructure. The colors show how the segments mix across the tiers.',
-  body:()=>`<div class="figs">${fig(S.tiers.core,'core')}${fig(S.tiers.aggregation,'aggregation')}${fig(S.tiers.access,'access')}${fig(S.tiers.edge,'edge')}</div>
-  <p>${fmt(S.superConnectors)} devices are flagged as super connectors in the sample. They carry far more links than the rest.</p>`,
-  run: async()=>{await paint((id,p)=>SEGC[p.segment]||C.dim); setLegend(Object.keys(SEGC).map(k=>[SEGC[k],SEGN[k]])); ambient();}},
- {act:'Act 1 · The twin', tab:'Active faults', title:`${fmt(S.activeFaults)} faults are still active`,
-  lead:'Color shows how many active alarms each device has, from blue for none to red for many. The ten radio devices with the oldest open faults glow.',
-  body:()=>`<div class="figs">${fig(fmt(S.activeFaults),'active faults','red')}${fig(fmt(S.openTickets),'open tickets','yel')}${fig(fmt(S.changeRequests),'change requests')}</div>
-  <h3>Most common cause per device</h3><table>${topCauses.map(([c,n])=>`<tr><td>${esc(nice(c))}</td><td class="n">${n} devices</td></tr>`).join('')}</table>`,
-  run: async()=>{await paint((id,p)=>scale(p.activeFaults,12),(id,p)=>SIZE[p.tier]*(1+Math.min(p.critFaults,10)/12)); await api.emphasis.highlightNodes(oldest); try{api.animations.nodeRipple(ids.filter(id=>N.get(id).activeFaults>=12),{color:[0.91,0.27,0.17],speed:0.5});}catch(e){} setLegend([[C.blue,'no active faults'],[C.teal,'a few'],[C.yel,'several'],[C.red,'twelve or more']]);}},
- {act:'Act 2 · What the twin finds', tab:'Off but wired', title:'Half the inventory says "switched off"',
-  lead:`${fmt(S.inactive)} devices are marked inactive, yet they sit on ${fmt(S.inactiveLinks)} of the ${fmt(S.googleLinks)} links. Either they are carrying traffic or the links are stale.`,
-  body:()=>{const k=offRegions.length, all=offRegions.reduce((n,r)=>n+regionSize.get(r),0)===S.inactive;
-   const names=offRegions.map(r=>r.replace('REGION_','')), list=names.length>1?names.slice(0,-1).join(', ')+' and '+names[names.length-1]:names.join('');
-   return `<div class="figs">${fig(fmt(S.inactive),'marked inactive','yel')}${fig(fmt(k),'whole regions marked off','red')}${fig(fmt(S.inactiveLinks),'links touching them','yel')}</div>
-  <p>${k?`The flag isn't scattered. It covers every device in ${k} of the ${fmt(regionSize.size)} regions (${list})${all?' and no device anywhere else':''}, so those regions light up as whole slices of the tower.`:'The flag is spread across the network.'} Yet Google's links still connect those devices to the rest of the network. Either the flag is wrong or the links are stale, and one question to the inventory owner settles ${fmt(S.inactive)} records.</p>`},
-  run: async()=>{await paint((id,p)=>p.active?C.dim:C.yel); setLegend([[C.yel,'marked inactive'],[C.dim,'active']]);}},
- {act:'Act 2 · What the twin finds', tab:'Two inventories', title:'Two inventories that disagree',
-  lead:`The sample keeps neighbors and topology in separate tables. ${fmt(S.neighborOnly)} of ${fmt(S.neighborRecords)} neighbor records have no matching topology link.`,
-  body:()=>`<div class="figs">${fig(fmt(S.neighborOnly),'neighbors with no link','yel')}${fig(fmt(S.dupPairs),'duplicate link pairs','red')}</div>
-  <p>Brighter devices have more neighbor records that topology does not know about. Red devices also have a duplicated link. A twin that joins both sources shows these gaps at once.</p>`,
-  run: async()=>{await paint((id,p)=>p.dupLinks?C.red:(p.neighborOnly?mix(C.dim,C.yel,Math.min(1,p.neighborOnly/14)):C.dim)); setLegend([[C.yel,'many unmatched neighbors'],[C.red,'duplicate link'],[C.dim,'consistent']]);}},
- {act:'Act 2 · What the twin finds', tab:'Risky hardware', title:'Old firmware that a "completed" change never fixed',
-  lead:`Twelve change requests to patch every ModelLegacyX1000 are all marked completed. ${fmt(S.legacy)} of those devices still run the old patchable firmware.`,
-  body:()=>`<div class="figs">${fig(fmt(S.legacy),'X1000 on old firmware','red')}${fig(fmt(S.hotErr),'links over 50 errors','yel')}${fig(fmt(S.hotUtil),'links over 90% load','yel')}</div>
-  <p>Orange lines are the hot links from Google's link performance readings. Violet devices are the super connectors; a fault there reaches the most neighbors.</p>`,
-  run: async()=>{layers(['base','hot']); await api.style.setRelationshipColor('HOT_LINK', C.org); await paint((id,p)=>p.legacy?C.red:(p.superConnector?C.vio:C.dim),(id,p)=>SIZE[p.tier]*(p.legacy||p.superConnector?1.5:1)); setLegend([[C.red,'legacy X1000, old firmware'],[C.vio,'super connector'],[C.org,'hot link']]);}},
- {act:'Act 3 · What the twin can do', tab:'Root cause', title:'Trace a radio fault to the core',
-  lead:'This is Google\'s own notebook query: start at a radio device with a chronic performance fault, follow its links to the core, and find a route to a healthy core node.',
-  body:()=>{const f=RC.faultyPath,h=RC.healthyPath,row=id=>{const p=N.get(id);return `<li>${esc(id)}, ${esc(ONE[p.type]||p.type)} in ${esc(SEGN[p.segment]||p.segment)}: ${p.activeFaults} active alarms${p.topCause?', mostly '+esc(nice(p.topCause)):''}</li>`};
-   return `<h3>Path with faults (red)</h3><ol>${f.map(row).join('')}</ol><h3>Route to a healthy core node (teal)</h3><ol>${h.map(row).join('')}</ol><p class="note">These hops use Google's original links, not the staged ones.</p>`},
-  run: async()=>{layers(['base','trace']); const on=new Set([...RC.faultyPath,...RC.healthyPath]);
-   await paint((id,p)=>on.has(id)?(RC.healthyPath.at(-1)===id?C.teal:scale(p.activeFaults,12)):C.dim,(id,p)=>on.has(id)?4:SIZE[p.tier]);
-   for(const e of RC.faultyPathEdges){await api.style.setEdgeColor(e,C.red);await api.style.setEdgeWidth(e,4);}
-   for(const e of RC.healthyPathEdges){await api.style.setEdgeColor(e,C.teal);await api.style.setEdgeWidth(e,4);}
-   api.emphasis.retargetFocusContext([...on],{contextOpacity:0.12,contextEdgeOpacity:0.04,focusScale:1.2});
-   api.camera.flyToNodes([...on],{duration:800}); setLegend([[C.red,'faulty path'],[C.teal,'healthy route']]);}},
- {key:'backups', act:'Act 4 · How backups keep it running', tab:'Backup devices', title:'Routers work in pairs, ready to cover for each other',
-  lead:()=>`${fmt(S.paired)} of the ${fmt(S.upper)} core and aggregation routers work in ${fmt(S.pairs)} backup pairs. Each router carries its own share of traffic and can take over its partner's links if the partner fails. Below them, ${fmt(dualHomed)} devices keep a second uplink ready as a backup path.`,
-  body:()=>`<div class="figs">${fig(fmt(S.pairs),'backup pairs','grn')}${fig(Math.round(100*dualHomed/withParent)+'%','of devices have a backup path','teal')}${fig(fmt(S.unpaired),'routers with no partner','yel')}</div>
-  <h3>Three kinds of backup</h3><ol><li><b>A partner router.</b> Two routers in the same region and tier share the work. The short green links on the rings join each pair.</li><li><b>A second uplink.</b> Most devices connect to two routers above them. The dashed lines are the backup paths, idle until the main uplink fails.</li><li><b>Spare capacity.</b> Paired routers run at ${avgLoad}% on average, so most partners can carry both shares for a while.</li></ol>
-  <p>Switch off a router in the next scene to watch these backups take over, then see where they run out.</p>
-  <p class="note">Google's sample has no backup data, so the pairs, their loads and which uplink is the backup are staged for this demo. An operator's own inventory and monitoring would supply the real ones.</p>`,
-  run: async()=>{layers(['base','pair']);
-   const tm=mix(C.teal,C.bg,0.45);
-   await paint((id,p)=>partnerOf(id)?C.grn:(p.tier<2?C.org:(p.singleHomed?C.yel:tm)),(id,p)=>SIZE[p.tier]*(partnerOf(id)?1.25:(p.tier<2||p.singleHomed?1.3:1)));
-   for(const e of pairEdgeIds){await api.style.setEdgeColor(e,C.grn); await api.style.setEdgeWidth(e,4);}
-   await api.style.setEdgeDashed(backupEdgeIds,true);
-   try{ api.animations.edgeGlow(pairEdgeIds,{intensity:1}); }catch(e){}
-   setLegend([[C.grn,'router in a backup pair'],[C.org,'router with no partner'],[tm,'second uplink ready'],[C.yel,'one uplink only']]);
-   api.camera.flyToAll({duration:800});}},
- {key:'failover', act:'Act 4 · How backups keep it running', tab:'Switch off a router', title:'Switch off a router and its backup takes over',
+ {key:'failover', act:'Act 2 · An outage', tab:'Switch off a router', title:'Switch off a router and its backup takes over',
   lead:'Pick a router and switch it off. Its backup partner picks up its links (green), devices with a second uplink move onto it (teal), and only devices left with no backup go dark (red). The buttons at the bottom replay the same failure with no backups, or with both routers in the pair off.',
   body:()=>failoverBody(), acts:()=>failoverActs(), run: async()=>{if(!broken){broken=bestDemo; both=false; noBackups=false;} await showFailover();}},
- {key:'gaps', act:'Act 4 · How backups keep it running', tab:'Where backup runs out', title:'Where backup runs out',
-  lead:()=>`Backups cover most single failures, but not all. The twin finds three kinds of gap: ${fmt(unpaired.length)} routers with no partner, ${fmt(hotPairs.length)} pairs where one router could not carry both shares, and ${fmt(singleHomed.length)} devices with only one uplink.`,
-  body:()=>`<h3>Routers with no partner</h3><table>${unpaired.slice(0,5).map(id=>`<tr><td>${esc(id)}<br><span class="note">${esc(ONE[N.get(id).type]||'')}, ${esc(N.get(id).region||'')}</span></td><td class="n">${impact.get(id)} dark</td><td><button class="btn ghost" data-break="${esc(id)}">Switch off</button></td></tr>`).join('')}</table>
-  <h3>Pairs without enough headroom</h3><table>${hotPairs.slice(0,5).map(([x,y])=>`<tr><td>${esc(x)} and ${esc(y)}<br><span class="note">${LOAD(x)}% + ${LOAD(y)}% of one router's capacity</span></td><td class="n">${LOAD(x)+LOAD(y)}%</td><td><button class="btn ghost" data-break="${esc(x)}">Switch off</button></td></tr>`).join('')}</table>
-  <p>Each gap is something to plan: a partner router, more capacity for a busy pair, or a second uplink for a site. The twin can test each change before anyone orders hardware: switch the same router off again and check that nothing goes dark.</p>
-  <p class="note">How the twin was staged: Google's sample links almost every device to every tier, so no single failure in it isolates anything (${S.googleArticulation} single points of failure across ${fmt(S.googleLinks)} links). To show realistic backups, each device keeps up to two uplinks to the tier above inside its own region, ${fmt(S.stagedFromGoogle)} of ${fmt(S.stagedUplinks)} taken from Google's links, and core and aggregation routers are paired within their region.</p>`,
-  run: async()=>{layers(['base','pair']);
-   await paint((id,p)=>hotIds.has(id)?C.red:(p.tier<2&&!partnerOf(id)?C.org:(p.singleHomed?C.yel:C.dim)),(id,p)=>SIZE[p.tier]*(hotIds.has(id)||(p.tier<2&&!partnerOf(id))?1.5:(p.singleHomed?1.3:1)));
-   for(const [x] of hotPairs){const e=pairEdge.get(x); if(e){await api.style.setEdgeColor(e,C.red); await api.style.setEdgeWidth(e,4);}}
-   setLegend([[C.org,'router with no partner'],[C.red,'pair without enough headroom'],[C.yel,'one uplink only'],[C.dim,'covered by a backup']]);
-   api.camera.flyToAll({duration:800});}},
- {key:'plan', act:'Act 4 · How backups keep it running', tab:'Plan: add backups', title:'A plan to add backups where they are missing',
-  lead:()=>`Today, ${fmt(atRisk.size)} devices can go dark from one failure somewhere above them, and ${fmt(hotPairs.length)} pairs could not carry a failed partner's load. Three steps close all of it, largest effect first.`,
-  body:()=>`<div class="figs">${fig(fmt(atRisk.size)+' → 0','devices one failure can cut off','grn')}${fig(fmt(hotPairs.length)+' → 0','pairs short of headroom','grn')}${fig(fmt(planPartners.length+planSpare.length+planUplinks.length),'backups to add','teal')}</div>
-  <h3>1. Give every router a partner</h3><p>Add a backup partner for the ${fmt(planPartners.length+planSpare.length)} core and aggregation routers that have none. The ${fmt(planPartners.length)} that cut devices off today come first (${planPartners.map(esc).join(', ')}), protecting ${fmt(riskA.size)} devices. The other ${fmt(planSpare.length)} lean only on second uplinks, so a partner also covers a second failure.</p>
-  <h3>2. Add a second uplink where there is only one</h3><p>Connect ${fmt(planUplinks.length)} single-homed devices to a second router in their region. That covers the ${fmt(riskB.size)} devices that one access failure can cut off today, including the sites behind them.</p>
-  <h3>3. Make room in the busiest pairs</h3><p>In ${fmt(hotPairs.length)} pairs the two routers together use more than one router's capacity (up to ${LOAD(hotPairs[0][0])+LOAD(hotPairs[0][1])}%). Upgrade them, or move some of their traffic to a quieter pair, so either router can carry both shares.</p>
-  <h3>Before buying anything</h3><p>Add each planned backup to the twin first, switch the same devices off again, and check that nothing goes dark. The twin turns the plan into a tested change list, and the next scene adds the backups one step at a time.</p>
-  <p class="note">The counts come from switching off each router and access device in the staged twin one at a time. Real figures need the operator's own pairs, loads and uplinks.</p>`,
-  acts:()=>`<button class="btn ghost" data-plan="1">Step 1 routers</button><button class="btn ghost" data-plan="2">Step 2 devices</button><button class="btn ghost" data-plan="3">Step 3 pairs</button><button class="btn ghost" data-plan="0">All steps</button>`,
-  run: async()=>{layers(['base','pair']); planShow(0);}},
- {key:'stages', act:'Act 4 · How backups keep it running', tab:'One backup at a time', title:'From no backups to full cover, one step at a time', stages:true,
-  lead:'Next starts with no backups and adds one kind of backup at each step. At every step the twin switches off each router and access device in turn and counts the devices that lose service.',
+ {key:'stages', act:'Act 3 · Backups', tab:'Backups', title:'How backups keep the network running', stages:true,
+  lead:()=>`${fmt(S.pairs)} router pairs and ${fmt(dualHomed)} second uplinks already cover most single failures. Gaps remain: ${fmt(unpaired.length)} routers with no partner, ${fmt(singleHomed.length)} devices with one uplink and ${fmt(hotPairs.length)} pairs too busy to cover each other. Next adds each kind of backup in turn, then the three planned fixes, and counts the devices one failure can still cut off.`,
   body:()=>`<div class="figs" id="stFigs"></div>
   <div class="stg" role="group" aria-label="Devices one failure can cut off, at each step">${STAGES.map(s=>`<button class="srow" data-stage="${s.key}" aria-pressed="${s.key===stage}"><span>${esc(s.name)}</span><span class="sb"><i style="width:${s.risk.size?Math.max(2,Math.round(100*s.risk.size/STAGES[0].risk.size)):0}%"></i></span><b class="${s.risk.size?'':'zero'}">${fmt(s.risk.size)}</b></button>`).join('')}</div>
   <p class="note">Each bar counts the devices that one failure can cut off after that step. Pick a step to see it on the tower.</p>
   <p id="stText" class="parttext"></p>
-  <p class="note">The plan steps are added only in the twin, and the pairs and uplinks are staged for the demo, as the Where backup runs out scene describes.</p>`,
+  <p class="note">Google's sample has no backup data and links almost every device to every tier (${S.googleArticulation} single points of failure across ${fmt(S.googleLinks)} links). For this demo each device keeps up to two uplinks to the tier above in its region, ${fmt(S.stagedFromGoogle)} of ${fmt(S.stagedUplinks)} taken from Google's links, routers are paired within their region, and the planned fixes exist only in the twin.</p>`,
   run: async()=>{ await api.camera.flyToAll(); await showStage(stage); }},
  {act:'Close', tab:'Day to day', title:'From a demo to daily operations',
-  lead:'The same graph runs in Kineviz for the operations team. A Grovebook dashboard tracks faults, inventory gaps and backup coverage, and the Kineviz Agent answers questions like "what goes dark if this router fails?" in plain language.',
-  body:()=>`<div class="figs">${fig(fmt(S.activeFaults),'active faults to triage','red')}${fig(fmt(unpaired.length+hotPairs.length),'backup gaps to close','yel')}${fig(fmt(singleHomed.length),'devices with one uplink','yel')}</div>
-  <h3>Next steps</h3><ul><li>Load an operator's own network data in place of the Google sample.</li><li>Replace the staged backup pairs, loads and uplinks with the real redundancy and capacity data.</li><li>Feed live alarms so the fault view stays current.</li></ul>`,
+  lead:'The same graph runs in Kineviz for the operations team. A Grovebook dashboard tracks backup coverage, and the Kineviz Agent answers questions like "what goes dark if this router fails?" in plain language.',
+  body:()=>`<div class="figs">${fig(fmt(atRisk.size),'devices one failure can cut off today','red')}${fig(fmt(planPartners.length+planSpare.length+planUplinks.length),'backups to add','teal')}${fig(fmt(hotPairs.length),'pairs short of headroom','yel')}</div>
+  <h3>Next steps</h3><ul><li>Load an operator's own network data in place of the Google sample.</li><li>Replace the staged backup pairs, loads and uplinks with the real redundancy and capacity data.</li><li>Test each planned backup in the twin before ordering hardware.</li></ul>`,
   run: async()=>{await paint(id=>TIERC[tierOf(id)]); setLegend(TIERN.map((n,i)=>[TIERC[i],n])); await api.camera.flyToAll(); ambient();}},
 ];
 
