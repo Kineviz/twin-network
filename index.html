@@ -154,6 +154,17 @@ kbd{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 
 kbd.hit{background:var(--teal);color:var(--bg);border-color:var(--teal)}
 .ckeys{margin:10px 0 0;text-align:center;color:var(--mute);font-size:12px}
 @media (hover:none) and (pointer:coarse){.keyhint,.ckeys{display:none!important}}
+aside#panel,#key{scrollbar-width:thin;scrollbar-color:#4a5aa8 transparent}
+aside#panel::-webkit-scrollbar,#key::-webkit-scrollbar{width:6px}
+aside#panel::-webkit-scrollbar-track,#key::-webkit-scrollbar-track{background:transparent}
+aside#panel::-webkit-scrollbar-thumb,#key::-webkit-scrollbar-thumb{background:#4a5aa8;border-radius:3px}
+@media (hover:none) and (pointer:coarse),(max-width:900px){
+  aside#panel,#key{scrollbar-width:none}
+  aside#panel::-webkit-scrollbar,#key::-webkit-scrollbar{display:none}
+}
+.sbar{position:fixed;z-index:5;width:5px;border-radius:3px;background:rgba(167,177,220,.16);pointer-events:none;display:none}
+.sbar.on{display:block}
+.sbar i{position:absolute;left:0;right:0;border-radius:3px;background:var(--teal);opacity:.85;min-height:24px}
 #err{color:var(--red);font-size:13px}
 #loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
 @media(max-width:900px){
@@ -6851,6 +6862,38 @@ else try{
   },8000);
 }catch(e){say('The graph engine did not start: '+e.message)}
 }
+
+/* always-on scroll bar for the text panels on phones and touch screens */
+(function(){
+  const mq=matchMedia('(hover: none) and (pointer: coarse), (max-width: 900px)');
+  const bars=[];
+  function make(el){
+    const bar=document.createElement('div'); bar.className='sbar'; bar.setAttribute('aria-hidden','true');
+    const th=document.createElement('i'); bar.appendChild(th); document.body.appendChild(bar);
+    const b={el,bar,th}; bars.push(b);
+    el.addEventListener('scroll',()=>place(b),{passive:true});
+    return b;
+  }
+  function place(b){
+    const el=b.el, bar=b.bar;
+    const r=el.getBoundingClientRect();
+    const shown=mq.matches && r.height>40 && r.width>0 && el.scrollHeight>el.clientHeight+2 && getComputedStyle(el).display!=='none';
+    bar.classList.toggle('on',shown);
+    if(!shown) return;
+    const pad=6, h=r.height-pad*2;
+    bar.style.top=(r.top+pad)+'px'; bar.style.height=h+'px'; bar.style.left=(r.right-8)+'px';
+    const th=Math.max(24,h*el.clientHeight/el.scrollHeight);
+    const max=el.scrollHeight-el.clientHeight;
+    const y=max>0?(h-th)*el.scrollTop/max:0;
+    b.th.style.height=th+'px'; b.th.style.top=y+'px';
+  }
+  function all(){ bars.forEach(place); }
+  ['panel','key'].forEach(id=>{ const el=document.getElementById(id); if(el) make(el); });
+  addEventListener('resize',all); if(mq.addEventListener) mq.addEventListener('change',all);
+  if(window.ResizeObserver){ const ro=new ResizeObserver(all); bars.forEach(b=>{ ro.observe(b.el); }); }
+  if(window.MutationObserver){ const mo=new MutationObserver(()=>requestAnimationFrame(all)); bars.forEach(b=>mo.observe(b.el,{childList:true,subtree:true,characterData:true,attributes:true})); }
+  setTimeout(all,300); all();
+})();
 </script>
 </body>
 </html>
