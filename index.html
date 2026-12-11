@@ -137,6 +137,7 @@ h3{font:600 15px "Red Hat Display",system-ui;margin:6px 0 0;color:var(--mute)}
 .parts .btn{min-height:38px;padding:8px 12px;font-size:13px}
 .parts .btn[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .parttext{margin-top:14px}
+.partn{display:block;color:var(--teal);font-size:12px;font-weight:600;margin-bottom:2px}
 .btn.red{background:var(--red);color:#fff}
 button:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
 table{width:100%;border-collapse:collapse;font-size:14px}
@@ -147,7 +148,12 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 #card dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:6px 0 0}
 #card dt{color:var(--mute)}#card dd{margin:0;overflow-wrap:anywhere}
 .note{font-size:13px;color:var(--mute)}
-.nav{display:flex;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px}
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:8px}
+.keyhint{order:-1;flex-basis:100%;display:flex;align-items:center;justify-content:center;gap:5px;color:var(--mute);font-size:12px}
+kbd{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 5px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;background:var(--bg);color:var(--ink);font:700 13px/1 "Red Hat Text",system-ui;transition:background .15s,color .15s}
+kbd.hit{background:var(--teal);color:var(--bg);border-color:var(--teal)}
+.ckeys{margin:10px 0 0;text-align:center;color:var(--mute);font-size:12px}
+@media (hover:none) and (pointer:coarse){.keyhint,.ckeys{display:none!important}}
 #err{color:var(--red);font-size:13px}
 #loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
 @media(max-width:900px){
@@ -224,7 +230,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <g class="st pan"><g class="mv slide"><path d="M220 32l24 13v28l-24 13-24-13V45zM196 45l24 13 24-13M220 58v28" fill="none" stroke="#4fc1c6" stroke-width="2.2" stroke-linejoin="round"/></g></g>
 <g class="st zoom"><g class="mv grow"><path d="M220 32l24 13v28l-24 13-24-13V45zM196 45l24 13 24-13M220 58v28" fill="none" stroke="#4fc1c6" stroke-width="2.2" stroke-linejoin="round"/></g></g>
 </svg>
-<p class="tcap" id="tcap" aria-live="polite"></p><button class="coachok" id="coachok" type="button">Got it</button></div></div><div id="legend"></div><button class="readmore" id="readmore" type="button" aria-label="Scroll down to read about this scene"><span class="rmchev" aria-hidden="true">&#9662;</span><span id="rmtext">Read about this scene</span></button><button class="maptoggle" id="maptoggle" type="button" aria-pressed="false"><span id="maplabel">Show mini map</span><span class="kchev" aria-hidden="true">&#9662;</span></button><details id="key" open><summary><span class="ktitle">Device icons</span><span class="ktoggle"><span class="khide">Hide</span><span class="kshow">Show</span><span class="kchev" aria-hidden="true">&#9662;</span></span></summary><ul id="keylist"></ul></details></div>
+<p class="tcap" id="tcap" aria-live="polite"></p><button class="coachok" id="coachok" type="button">Got it</button><p class="ckeys" id="ckeys">Tip: press <kbd>&larr;</kbd> <kbd>&rarr;</kbd> to move between scenes.</p></div></div><div id="legend"></div><button class="readmore" id="readmore" type="button" aria-label="Scroll down to read about this scene"><span class="rmchev" aria-hidden="true">&#9662;</span><span id="rmtext">Read about this scene</span></button><button class="maptoggle" id="maptoggle" type="button" aria-pressed="false"><span id="maplabel">Show mini map</span><span class="kchev" aria-hidden="true">&#9662;</span></button><details id="key" open><summary><span class="ktitle">Device icons</span><span class="ktoggle"><span class="khide">Hide</span><span class="kshow">Show</span><span class="kchev" aria-hidden="true">&#9662;</span></span></summary><ul id="keylist"></ul></details></div>
   <aside id="panel" aria-live="polite">
     <div class="kicker" id="kicker"></div>
     <h2 id="title"></h2>
@@ -232,7 +238,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <div id="body"></div>
     <div id="card"></div>
     <div id="err"></div>
-    <div class="nav"><button class="btn ghost" id="prev">Previous</button><button class="btn" id="next">Next</button></div>
+    <div class="nav"><span class="keyhint" id="keyhint">Use <kbd id="kL" aria-hidden="true">&larr;</kbd> <kbd id="kR" aria-hidden="true">&rarr;</kbd> on your keyboard to move between scenes</span><button class="btn ghost" id="prev">Previous</button><button class="btn" id="next">Next</button></div>
     <p class="note" id="datanote">Data: Google's public Spanner network digital twin sample (1,000 devices). The failover scenes run on a staged copy of its links, described in the Backup paths scene. Built with Kineviz.gl.</p>
   </aside>
 </main>
@@ -6570,7 +6576,8 @@ let part = 'core';
 async function showPart(k){
   part = k; const P = PARTS.find(x=>x.key===k) || PARTS[0];
   for (const b of document.querySelectorAll('[data-part]')) b.setAttribute('aria-pressed', String(b.dataset.part===P.key));
-  const t = document.getElementById('partText'); if (t) t.innerHTML = `<b>${esc(P.name)}</b><br>${P.text()}`;
+  const t = document.getElementById('partText'); if (t) t.innerHTML = `<span class="partn">Part ${PARTS.indexOf(P)+1} of ${PARTS.length}</span><b>${esc(P.name)}</b><br>${P.text()}`;
+  syncNav();
   if (keyCat) clearKeyPick();
   await clearSpot();
   if (P.sel){
@@ -6590,8 +6597,8 @@ const SCENES = [
   body:()=>`<div class="figs">${fig(fmt(S.entities),'devices')}${fig(fmt(S.googleLinks),'links in the sample')}${fig(fmt(S.faults),'fault records')}</div>
   <p>The network is drawn as a tower. The core backbone is the ring on top, and each tier below it is a wider ring: aggregation, then access, then cell sites and servers at the base. Each region owns the same slice of every ring, so its uplinks run straight down the slice, with traffic flowing along them. Turn the tower with a right-click drag, or a two-finger drag on a touch screen, and click or tap any device to see its record.</p>`,
   run: async()=>{await paint(id=>TIERC[tierOf(id)]); setLegend(TIERN.map((n,i)=>[TIERC[i],n])); await api.camera.flyToAll(); ambient();}},
- {act:'Act 1 · The twin', tab:'How to read it', title:'How to read the tower',
-  lead:'Pick a part to light it up on the tower and see what it stands for in the data.',
+ {act:'Act 1 · The twin', tab:'How to read it', title:'How to read the tower', parts:true,
+  lead:'Next walks through each part of the tower in turn, or pick one to light it up and see what it stands for in the data.',
   body:()=>`<div class="btns parts">${PARTS.map(p=>`<button class="btn ghost" data-part="${p.key}" aria-pressed="${p.key===part}">${esc(p.name)}</button>`).join('')}</div>
   <p id="partText" class="parttext"></p>`,
   run: async()=>{await api.camera.flyToAll(); ambient(); await showPart(part);}},
@@ -6734,7 +6741,7 @@ function showStep(i){ tutStep=(i+STEPS.length)%STEPS.length; const st=STEPS[tutS
   document.getElementById('tcap').innerHTML='<b>'+t[0]+':</b> '+t[1]+(t[2]?'<small>'+t[2]+'</small>':''); }
 function runTut(){ clearInterval(tutTimer); tutTimer=setInterval(()=>showStep(tutStep+1),4800); }
 document.querySelectorAll('.csteps button').forEach(b=>{ b.onclick=()=>{ showStep(STEPS.indexOf(b.dataset.st)); runTut(); }; });
-function openCoach(){ tutMode=touchFirst()?'touch':'mouse'; tut.setAttribute('data-mode',tutMode); document.getElementById('csub').textContent=TUT[tutMode].sub; showStep(0); runTut(); coach.hidden=false; how3d.setAttribute('aria-expanded','true'); }
+function openCoach(){ tutMode=touchFirst()?'touch':'mouse'; document.getElementById('ckeys').hidden=(tutMode==='touch'); tut.setAttribute('data-mode',tutMode); document.getElementById('csub').textContent=TUT[tutMode].sub; showStep(0); runTut(); coach.hidden=false; how3d.setAttribute('aria-expanded','true'); }
 function closeCoach(){ if(coach.hidden) return; coach.hidden=true; clearInterval(tutTimer); how3d.setAttribute('aria-expanded','false'); try{ localStorage.setItem('twin3dSeen','1'); }catch(e){} }
 document.getElementById('coachok').onclick=closeCoach;
 how3d.onclick=()=>{ coach.hidden?openCoach():closeCoach(); };
@@ -6749,8 +6756,9 @@ const readmore=document.getElementById('readmore'), panelEl=document.getElementB
 readmore.onclick=()=>{ try{ panelEl.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} };
 function placeReadmore(){ try{ const t=panelEl.getBoundingClientRect().top; readmore.classList.toggle('away', t < window.innerHeight-140); }catch(e){} }
 window.addEventListener('scroll',placeReadmore,{passive:true});
-async function go(i,user){
-  scene=Math.max(0,Math.min(SCENES.length-1,i)); const s=SCENES[scene];
+async function go(i,user,dir){
+  const prevScene=scene; scene=Math.max(0,Math.min(SCENES.length-1,i)); const s=SCENES[scene];
+  if(s.parts && scene!==prevScene) part = (dir<0 ? PARTS[PARTS.length-1] : PARTS[0]).key;
   for(const b of rail.querySelectorAll('button')) b.setAttribute('aria-current',String(+b.dataset.i===scene));
   centerRail();
   document.getElementById('rmtext').textContent='Read: '+s.title; placeReadmore();
@@ -6761,13 +6769,25 @@ async function go(i,user){
   document.getElementById('lead').textContent=s.lead;
   document.getElementById('body').innerHTML=s.body();
   document.getElementById('err').textContent='';
-  document.getElementById('prev').disabled=scene===0; document.getElementById('next').disabled=scene===SCENES.length-1;
+  syncNav();
   bindBody();
   if(api) await run(async()=>{await reset(); await s.run();});
 }
-document.getElementById('prev').onclick=()=>go(scene-1,true);
-document.getElementById('next').onclick=()=>go(scene+1,true);
-document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')go(scene+1);if(e.key==='ArrowLeft')go(scene-1)});
+function partIdx(){ return Math.max(0,PARTS.findIndex(x=>x.key===part)); }
+function syncNav(){ const s=SCENES[scene], pb=document.getElementById('prev'), nb=document.getElementById('next');
+  const inParts=!!s.parts, i=partIdx();
+  const moreNext=inParts && i<PARTS.length-1, morePrev=inParts && i>0;
+  nb.textContent=moreNext?'Next part':'Next'; pb.textContent=morePrev?'Previous part':'Previous';
+  pb.disabled=scene===0 && !morePrev; nb.disabled=scene===SCENES.length-1 && !moreNext; }
+function step(dir){ const s=SCENES[scene];
+  if(s.parts){ const j=partIdx()+dir; if(j>=0 && j<PARTS.length){ run(()=>showPart(PARTS[j].key)); return; } }
+  go(scene+dir,true,dir); }
+document.getElementById('prev').onclick=()=>step(-1);
+document.getElementById('next').onclick=()=>step(1);
+function flashKey(id){ const k=document.getElementById(id); if(!k) return; k.classList.add('hit'); setTimeout(()=>k.classList.remove('hit'),260); }
+document.addEventListener('keydown',e=>{ if(e.altKey||e.ctrlKey||e.metaKey) return; if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return;
+  if(e.key==='ArrowRight'){ e.preventDefault(); flashKey('kR'); step(1); }
+  if(e.key==='ArrowLeft'){ e.preventDefault(); flashKey('kL'); step(-1); } });
 window.__twin={reach,impact,spof,go,showPart,PARTS,pickCat:(c)=>pickCat(c),get api(){return api}};
 go(0);
 try{const ff=new FontFace('GLNetIcons',`url(${G.iconFont.url})`);ff.load().then(f=>document.fonts.add(f)).catch(()=>{});}catch(e){}
