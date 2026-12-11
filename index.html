@@ -19,7 +19,9 @@
    LAYOUT: scene rail on top, canvas and panel side by side, stacked under 900px */
 :root{color-scheme:dark;--bg:#0b1433;--panel:#101b44;--line:#24306a;--ink:#eef1ff;--mute:#a7b1dc;--blue:#3b4fd8;--teal:#4fc1c6;--yel:#f7e463;--red:#e8452c}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Red Hat Text",system-ui,sans-serif}
+html{height:100%;overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Red Hat Text",system-ui,sans-serif;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;overscroll-behavior:none}
+header{flex:none}
 header{display:flex;align-items:center;gap:16px;padding:10px 16px;border-bottom:1px solid var(--line)}
 header h1{font:800 20px/1.1 "Red Hat Display",system-ui,sans-serif;margin:0;white-space:nowrap}
 .railwrap{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
@@ -90,8 +92,11 @@ header h1{font:800 20px/1.1 "Red Hat Display",system-ui,sans-serif;margin:0;whit
 .rail button{flex:none;scroll-snap-align:start;background:transparent;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:500 14px "Red Hat Text",system-ui;cursor:pointer;min-height:40px}
 .rail button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .rail .act{flex:none;align-self:center;color:var(--teal);font-size:13px;padding:0 4px 0 10px}
-main{display:grid;grid-template-columns:minmax(0,1fr) 400px;height:clamp(540px,calc(100vh - 66px),1100px)}
-#stage{position:relative;height:100%;min-height:540px;background:var(--bg);overflow:hidden}
+main{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,30vw,400px);grid-template-rows:minmax(0,1fr)}
+#stage{position:relative;height:100%;min-height:0;background:var(--bg);overflow:hidden}
+#stage .kgl-attribution{display:flex!important;visibility:visible!important;opacity:1!important;z-index:999!important;pointer-events:auto}
+#key{max-height:calc(100% - 74px);overflow-y:auto;overscroll-behavior:contain}
+#stage.mapon #key{max-height:calc(100% - 262px)}
 #gl{position:absolute;inset:0;width:100%;height:100%}
 #key{position:absolute;right:12px;top:12px;font-size:13px;color:var(--mute);background:rgba(11,20,51,.86);border:1px solid var(--line);border-radius:8px;padding:6px 10px;max-width:260px}
 #key summary{cursor:pointer;min-height:32px;display:flex;align-items:center;gap:10px;list-style:none;color:var(--ink);font-weight:600}
@@ -114,7 +119,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) 400px;height:clamp(540px,c
 .ic{font-family:GLNetIcons;font-size:18px;line-height:1;color:var(--ink);width:20px;text-align:center}
 #legend{position:absolute;left:12px;bottom:48px;display:flex;flex-wrap:wrap;gap:6px 14px;max-width:70%;font-size:13px;color:var(--mute);pointer-events:none}
 #legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
-aside{height:100%;background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:20px 22px 28px;display:flex;flex-direction:column;gap:14px}
+aside{height:100%;min-height:0;background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;overscroll-behavior:contain;padding:20px 22px 28px;display:flex;flex-direction:column;gap:14px}
 .kicker{color:var(--teal);font-size:13px;font-weight:600}
 aside h2{font:800 30px/1.08 "Red Hat Display",system-ui;margin:0;text-wrap:balance}
 .lead{font-size:16px;margin:0}
@@ -161,9 +166,10 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   .rail button{padding:8px 12px;font-size:13px}
   .rarrow{width:34px;height:34px}
   .rcount .rlong{display:none}
-  main{display:block;height:auto}
-  #stage{height:50vh;height:50svh;min-height:300px}
-  .readmore{position:absolute;left:44px;bottom:12px;z-index:3;display:flex;align-items:center;gap:8px;max-width:calc(100% - 44px - 128px);background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:9px 16px 9px 12px;font:600 14px "Red Hat Text",system-ui;box-shadow:0 4px 18px rgba(0,0,0,.45);cursor:pointer;transition:opacity .2s}
+  main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,11fr) minmax(0,9fr)}
+  #stage{height:100%}
+  #stage.mapon #key{max-height:calc(100% - 150px)}
+ .readmore{display:none!important;position:absolute;left:44px;bottom:12px;z-index:3;display:flex;align-items:center;gap:8px;max-width:calc(100% - 44px - 128px);background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:9px 16px 9px 12px;font:600 14px "Red Hat Text",system-ui;box-shadow:0 4px 18px rgba(0,0,0,.45);cursor:pointer;transition:opacity .2s}
   .readmore #rmtext{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .readmore .rmchev{display:inline-block;animation:rmbob 1.2s ease-in-out 3}
   .readmore.away{opacity:0;pointer-events:none}
@@ -175,11 +181,20 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   #key:not([open]){padding:2px 6px}
   #legend{left:8px;top:8px;bottom:auto;max-width:calc(100% - 190px);font-size:12px;gap:4px 10px;background:rgba(11,20,51,.78);padding:4px 8px;border-radius:6px}
   aside{scroll-margin-top:8px}
-  aside{height:auto;overflow:visible;border-left:0;border-top:1px solid var(--line);padding:16px 16px 0}
+  aside{height:100%;overflow-y:auto;border-left:0;border-top:1px solid var(--line);padding:14px 16px 0}
   aside h2{font-size:24px}
   .lead{font-size:15px}
   .nav{position:sticky;bottom:0;z-index:2;background:var(--panel);margin:0 -16px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
   .note{padding-bottom:18px}
+}
+@media(max-width:900px) and (orientation:landscape) and (max-height:520px){
+  header{flex-direction:row;align-items:center;gap:10px;padding:4px 10px}
+  .titlerow{justify-content:flex-start}
+  header h1{font-size:16px}
+  main{grid-template-columns:minmax(0,1fr) minmax(260px,42%);grid-template-rows:minmax(0,1fr)}
+  aside{border-top:0;border-left:1px solid var(--line);padding:10px 14px 0}
+  aside h2{font-size:20px}
+  #legend{display:none}
 }
 @media(prefers-reduced-motion:reduce){.rail.peek button,.readmore .rmchev,.coachhead .cube,.tut .mv{animation:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -6573,7 +6588,7 @@ const SCENES = [
  {act:'Act 1 · The twin', tab:'Why a twin', title:'A model of the network you can break safely',
   lead:'This demo loads Google\'s public Spanner network twin sample into Kineviz.gl to show what a network digital twin is for: seeing the network, finding what is wrong with it, and testing a failure before it happens.',
   body:()=>`<div class="figs">${fig(fmt(S.entities),'devices')}${fig(fmt(S.googleLinks),'links in the sample')}${fig(fmt(S.faults),'fault records')}</div>
-  <p>The network is drawn as a tower. The core backbone is the ring on top, and each tier below it is a wider ring: aggregation, then access, then cell sites and servers at the base. Each region owns the same slice of every ring, so its uplinks run straight down the slice, with traffic flowing along them. Drag to turn the tower, and click any device to see its record.</p>`,
+  <p>The network is drawn as a tower. The core backbone is the ring on top, and each tier below it is a wider ring: aggregation, then access, then cell sites and servers at the base. Each region owns the same slice of every ring, so its uplinks run straight down the slice, with traffic flowing along them. Turn the tower with a right-click drag, or a two-finger drag on a touch screen, and click or tap any device to see its record.</p>`,
   run: async()=>{await paint(id=>TIERC[tierOf(id)]); setLegend(TIERN.map((n,i)=>[TIERC[i],n])); await api.camera.flyToAll(); ambient();}},
  {act:'Act 1 · The twin', tab:'How to read it', title:'How to read the tower',
   lead:'Pick a part to light it up on the tower and see what it stands for in the data.',
@@ -6727,7 +6742,7 @@ coach.addEventListener('pointerdown',e=>{ if(e.target===coach) closeCoach(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeCoach(); });
 function coachOnce(){ let seen=false; try{ seen=localStorage.getItem('twin3dSeen')==='1'; }catch(e){} if(!seen) openCoach(); }
 const mapBtn=document.getElementById('maptoggle');
-function syncMap(){ try{ const on=!!(api&&api.renderer.isMinimapVisible()); mapBtn.classList.toggle('on',on); mapBtn.setAttribute('aria-pressed',String(on)); document.getElementById('maplabel').textContent=on?'Hide mini map':'Show mini map'; }catch(e){} }
+function syncMap(){ try{ const on=!!(api&&api.renderer.isMinimapVisible()); mapBtn.classList.toggle('on',on); stageEl.classList.toggle('mapon',on); mapBtn.setAttribute('aria-pressed',String(on)); document.getElementById('maplabel').textContent=on?'Hide mini map':'Show mini map'; }catch(e){} }
 mapBtn.onclick=()=>{ try{ if(!api) return; api.renderer.setMinimapVisible(!api.renderer.isMinimapVisible()); syncMap(); }catch(e){} };
 /* on phones the scene text sits below the tower: a pill on the tower names the scene and takes you to its text */
 const readmore=document.getElementById('readmore'), panelEl=document.getElementById('panel');
@@ -6740,7 +6755,7 @@ async function go(i,user){
   centerRail();
   document.getElementById('rmtext').textContent='Read: '+s.title; placeReadmore();
   document.getElementById('rcount').innerHTML=`<span class="rlong">Scene </span>${scene+1} of ${SCENES.length}`;
-  if(user&&narrow()){ try{ const t=stageEl.getBoundingClientRect().top; if(t<0||t>window.innerHeight*0.5) window.scrollTo({top:window.scrollY+t-4,behavior:'smooth'}); }catch(e){} }
+  try{ panelEl.scrollTop=0; }catch(e){}
   document.getElementById('kicker').textContent=s.act;
   document.getElementById('title').textContent=s.title;
   document.getElementById('lead').textContent=s.lead;
