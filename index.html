@@ -96,12 +96,6 @@ header h1{font:800 20px/1.1 "Red Hat Display",system-ui,sans-serif;margin:0;whit
 .tcap b{color:var(--teal)}
 .tcap small{display:block;color:var(--mute);font-size:12px}
 .coachok{width:100%;border:0;border-radius:999px;background:var(--ink);color:var(--bg);font:700 14px "Red Hat Text",system-ui;padding:10px;cursor:pointer}
-.maptoggle{position:absolute;right:12px;bottom:12px;z-index:3;display:inline-flex;align-items:center;gap:4px;font:600 12px "Red Hat Text",system-ui;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 10px;cursor:pointer}
-.maptoggle:hover{border-color:var(--ink)}
-.maptoggle.on{bottom:200px}
-.maptoggle .kchev{display:inline-block;transform:rotate(180deg)}
-.maptoggle.on .kchev{transform:none}
-#stage .minimap-toggle-btn{display:none!important}
 @keyframes rmbob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 .rail button{flex:none;scroll-snap-align:center;background:transparent;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:500 14px "Red Hat Text",system-ui;cursor:pointer;min-height:40px}
 .rail button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -110,7 +104,6 @@ main{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr)
 #stage{position:relative;height:100%;min-height:0;background:var(--bg);overflow:hidden}
 #stage .kgl-attribution{display:flex!important;visibility:visible!important;opacity:1!important;z-index:999!important;pointer-events:auto}
 #key{max-height:calc(100% - 74px);overflow-y:auto;overscroll-behavior:contain}
-#stage.mapon #key{max-height:calc(100% - 262px)}
 #gl{position:absolute;inset:0;width:100%;height:100%}
 #key{position:absolute;right:12px;top:12px;font-size:13px;color:var(--mute);background:rgba(11,20,51,.86);border:1px solid var(--line);border-radius:8px;padding:6px 10px;max-width:260px}
 #key summary{cursor:pointer;min-height:32px;display:flex;align-items:center;gap:10px;list-style:none;color:var(--ink);font-weight:600}
@@ -207,15 +200,10 @@ aside#panel::-webkit-scrollbar-thumb,#key::-webkit-scrollbar-thumb{background:#4
   .rcount .rlong{display:none}
   main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,11fr) minmax(0,9fr)}
   #stage{height:100%}
-  #stage.mapon #key{max-height:calc(100% - 150px)}
  .readmore{display:none!important;position:absolute;left:44px;bottom:12px;z-index:3;display:flex;align-items:center;gap:8px;max-width:calc(100% - 44px - 128px);background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:9px 16px 9px 12px;font:600 14px "Red Hat Text",system-ui;box-shadow:0 4px 18px rgba(0,0,0,.45);cursor:pointer;transition:opacity .2s}
   .readmore #rmtext{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .readmore .rmchev{display:inline-block;animation:rmbob 1.2s ease-in-out 3}
   .readmore.away{opacity:0;pointer-events:none}
-  .maptoggle{position:absolute;right:8px;bottom:12px;z-index:3;display:inline-flex;align-items:center;gap:4px;font:600 12px "Red Hat Text",system-ui;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 10px;cursor:pointer}
-  .maptoggle.on{bottom:100px}
-  .maptoggle .kchev{display:inline-block;transform:rotate(180deg)}
-  .maptoggle.on .kchev{transform:none}
   #key{right:8px;top:8px;max-width:min(260px,calc(100% - 16px));max-height:calc(100% - 70px);overflow-y:auto;padding:4px 8px}
   #key:not([open]){padding:2px 6px}
   #legend{left:8px;top:8px;bottom:auto;max-width:calc(100% - 190px);font-size:12px;gap:4px 10px;background:rgba(11,20,51,.78);padding:4px 8px;border-radius:6px}
@@ -263,7 +251,7 @@ aside#panel::-webkit-scrollbar-thumb,#key::-webkit-scrollbar-thumb{background:#4
 <g class="st pan"><g class="mv slide"><path d="M220 32l24 13v28l-24 13-24-13V45zM196 45l24 13 24-13M220 58v28" fill="none" stroke="#4fc1c6" stroke-width="2.2" stroke-linejoin="round"/></g></g>
 <g class="st zoom"><g class="mv grow"><path d="M220 32l24 13v28l-24 13-24-13V45zM196 45l24 13 24-13M220 58v28" fill="none" stroke="#4fc1c6" stroke-width="2.2" stroke-linejoin="round"/></g></g>
 </svg>
-<p class="tcap" id="tcap" aria-live="polite"></p><button class="coachok" id="coachok" type="button">Got it</button><p class="ckeys" id="ckeys">Tip: press <kbd>&larr;</kbd> <kbd>&rarr;</kbd> to move between scenes.</p></div></div><div id="legend"></div><button class="readmore" id="readmore" type="button" aria-label="Scroll down to read about this scene"><span class="rmchev" aria-hidden="true">&#9662;</span><span id="rmtext">Read about this scene</span></button><button class="maptoggle" id="maptoggle" type="button" aria-pressed="false"><span id="maplabel">Show mini map</span><span class="kchev" aria-hidden="true">&#9662;</span></button><details id="key" open><summary><span class="ktitle">Device icons</span><span class="ktoggle"><span class="khide">Hide</span><span class="kshow">Show</span><span class="kchev" aria-hidden="true">&#9662;</span></span></summary><ul id="keylist"></ul></details></div>
+<p class="tcap" id="tcap" aria-live="polite"></p><button class="coachok" id="coachok" type="button">Got it</button><p class="ckeys" id="ckeys">Tip: press <kbd>&larr;</kbd> <kbd>&rarr;</kbd> to move between scenes.</p></div></div><div id="legend"></div><button class="readmore" id="readmore" type="button" aria-label="Scroll down to read about this scene"><span class="rmchev" aria-hidden="true">&#9662;</span><span id="rmtext">Read about this scene</span></button><details id="key" open><summary><span class="ktitle">Device icons</span><span class="ktoggle"><span class="khide">Hide</span><span class="kshow">Show</span><span class="kchev" aria-hidden="true">&#9662;</span></span></summary><ul id="keylist"></ul></details></div>
   <aside id="panel" aria-live="polite">
     <div class="kicker" id="kicker"></div>
     <h2 id="title"></h2>
@@ -6922,7 +6910,6 @@ const keyEl=document.getElementById('key'), stageEl=document.getElementById('sta
 const narrow=()=>{try{return window.matchMedia('(max-width: 900px)').matches}catch(e){return false}};
 /* small screens: the device key starts folded on the tower, so it is always there but does not cover it */
 if(narrow()) keyEl.open=false;
-/* the mini map starts folded on small screens; this button shows or hides it */
 const TUT={
   mouse:{sub:'Here is how to move it with your mouse.',
     rotate:['Rotate','Hold the right button and drag','On a trackpad, click with two fingers and drag'],
@@ -6950,9 +6937,6 @@ how3d.onclick=()=>{ coach.hidden?openCoach():closeCoach(); };
 coach.addEventListener('pointerdown',e=>{ if(e.target===coach) closeCoach(); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeCoach(); });
 function coachOnce(){ let seen=false; try{ seen=localStorage.getItem('twin3dSeen')==='1'; }catch(e){} if(!seen) openCoach(); }
-const mapBtn=document.getElementById('maptoggle');
-function syncMap(){ try{ const on=!!(api&&api.renderer.isMinimapVisible()); mapBtn.classList.toggle('on',on); stageEl.classList.toggle('mapon',on); mapBtn.setAttribute('aria-pressed',String(on)); document.getElementById('maplabel').textContent=on?'Hide mini map':'Show mini map'; }catch(e){} }
-mapBtn.onclick=()=>{ try{ if(!api) return; api.renderer.setMinimapVisible(!api.renderer.isMinimapVisible()); syncMap(); }catch(e){} };
 /* on phones the scene text sits below the tower: a pill on the tower names the scene and takes you to its text */
 const readmore=document.getElementById('readmore'), panelEl=document.getElementById('panel');
 readmore.onclick=()=>{ try{ panelEl.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} };
@@ -7028,7 +7012,7 @@ else try{
     iconFonts:[{name:'net',url:G.iconFont.url,fontFamily:'GLNetIcons',glyphMap:G.iconFont.glyphMap}],
     caption:{property:'cap'}, backgroundColor:0x0b1433,
     pixelRatio:Math.min(window.devicePixelRatio||1, narrow()?1.5:2),
-    minimap: narrow() ? {defaultVisible:false, width:110, height:80, margin:8, position:'bottom-right'} : {width:180, height:180, margin:12, position:'bottom-right'},
+    minimap:false,
     onReady:async(ctx)=>{const a=ctx&&ctx.api; if(!a){say('The graph engine started without its controls.');return}
       api=a; const l=document.getElementById('loading'); if(l) l.remove();
       try{
@@ -7039,7 +7023,6 @@ else try{
         tilt();
         await go(scene);
         setTimeout(peekRail,900);
-        syncMap();
         coachOnce();
         setTimeout(async()=>{ if(!placedOk()){ await placeNodes(); await api.camera.flyToAll(); } }, 2500);
       }catch(e){say('Something did not draw: '+e.message)}
