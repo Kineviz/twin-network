@@ -99,7 +99,6 @@ header h1{font:800 20px/1.1 "Red Hat Display",system-ui,sans-serif;margin:0;whit
 @keyframes rmbob{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 .rail button{flex:none;scroll-snap-align:center;background:transparent;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:500 14px "Red Hat Text",system-ui;cursor:pointer;min-height:40px}
 .rail button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.rail .act{flex:none;align-self:center;color:var(--teal);font-size:13px;padding:0 4px 0 10px}
 main{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) clamp(300px,30vw,400px);grid-template-rows:minmax(0,1fr)}
 #stage{position:relative;height:100%;min-height:0;background:var(--bg);overflow:hidden}
 #stage .kgl-attribution{display:flex!important;visibility:visible!important;opacity:1!important;z-index:999!important;pointer-events:auto}
@@ -6832,8 +6831,7 @@ function showCard(id){
 }
 async function run(fn){try{await fn()}catch(e){console.error(e);document.getElementById('err').textContent='Something did not draw: '+e.message}}
 const rail=document.getElementById('rail');
-let lastAct='';
-rail.innerHTML=SCENES.map((s,i)=>{const a=s.act!==lastAct?`<span class="act">${esc(s.act)}</span>`:'';lastAct=s.act;return a+`<button data-i="${i}">${esc(s.tab)}</button>`}).join('');
+rail.innerHTML=SCENES.map((s,i)=>`<button data-i="${i}">${esc(s.tab)}</button>`).join('');
 rail.onclick=e=>{const b=e.target.closest('button[data-i]');if(b)go(+b.dataset.i,true)};
 /* make it obvious that the scene bar scrolls sideways: arrows, edge fades, a counter, mouse-wheel scrolling and a one-time nudge */
 const railbox=document.getElementById('railbox'), railwrap=document.getElementById('railwrap'), railL=document.getElementById('railL'), railR=document.getElementById('railR');
