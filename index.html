@@ -6584,6 +6584,7 @@ function layers(list){
   if (layerFilter) layerFilter.remove();
   if (!list.includes('nomesh') && !list.includes('mesh')) list = [...list, 'mesh'];
   if (list.includes('base') && !list.includes('nobkp')) list = [...list, 'bkp'];
+  curLayers = list;
   layerFilter = api.filter.edges.match({property:'layer', oneOf:list});
 }
 /* The engine does not take positions from the data here, so the tiers are placed
@@ -6629,7 +6630,7 @@ async function reset(){
   setSpin(false);
   spotRipple = null; try { api.emphasis.restore(); } catch(e){} try { api.selection.clear(); } catch(e){}
   try { api.emphasis.clearPathHighlight && api.emphasis.clearPathHighlight(); } catch(e){}
-  await api.style.clearEdgeStyles();
+  await eClear();
   layers(['base']);
 }
 
@@ -6723,6 +6724,90 @@ const SCENES = [
   run: async()=>{await paint(id=>TIERC[tierOf(id)]); setLegend(TIERN.map((n,i)=>[TIERC[i],n])); await api.camera.flyToAll(); ambient();}},
 ];
 
+
+/* Hover focus, adapted from Kineviz.gl's "Spotlight one author" example (scenario-hub-focus):
+   the device under the pointer and its direct neighbours stay lit, its visible links turn pink,
+   everything else fades back, and a pulsing ring with a callout names the device and what its failure would cost.
+   In the outage scene, with no pointer on the tower, the same spotlight rests on the switched-off router(s)
+   and keeps lit only what the failure touches: the partner, the devices that went dark and those on a backup. */
+const PINK = '#ff6b9a';
+const CALLOUT = {ringStyle:'breathe', ring:20, color:PINK, lineWidth:1.2, elbow:30, angle:45, background:'transparent',
+  fontFamily:'"Red Hat Text", system-ui, sans-serif', fontSize:12, textColor:'#ffd3e2', subColor:'rgba(199,208,240,0.92)', max:6};
+let curLayers = ['base'], hoverId = null, fxId = null, hoverEdges = [], focusTok = 0, busy = 0, calloutRev = 0, focusTimer = null, calloutOn = false;
+const EC = new Map(), EW = new Map(), ED = new Map();
+async function eColor(id, c){ if(!id) return; EC.set(id, c); await api.style.setEdgeColor(id, c); }
+async function eWidth(id, w){ if(!id) return; EW.set(id, w); await api.style.setEdgeWidth(id, w); }
+async function eDash(list, on){ list = list.filter(Boolean); for (const id of list) ED.set(id, on); await api.style.setEdgeDashed(list, on); }
+async function eClear(){ EC.clear(); EW.clear(); ED.clear(); hoverEdges = []; await api.style.clearEdgeStyles(); }
+function visibleNeighbors(id){
+  const L = new Set(curLayers), ns = new Set([id]), es = [];
+  for (const e of G.edges){ if (!L.has(e.properties.layer)) continue;
+    if (e.source === id){ ns.add(e.target); es.push(e.id); } else if (e.target === id){ ns.add(e.source); es.push(e.id); } }
+  return {nodes:[...ns], edges:es};
+}
+function failState(){
+  if (!broken || (SCENES[scene]||{}).key !== 'failover') return null;
+  const set = brokenSet(), r = reach(set, noBackups ? 'none' : 'full'), pt = partnerOf(broken);
+  return {set, r, pt, ptOn: !!pt && !set.has(pt) && !noBackups};
+}
+function calloutText(id, fs){
+  const p = N.get(id); if (!p) return id;
+  const title = `${id} · ${ONE[p.type] || p.type}`, lines = [];
+  if (fs){
+    if (fs.set.has(id)) { const none = noBackups ? fs.r.dark.size : reach(fs.set, 'none').dark.size; lines.push('Switched off'); lines.push(noBackups ? `${fmt(fs.r.dark.size)} devices dark, backups off` : `${fmt(fs.r.dark.size)} dark · ${fmt(Math.max(0, none - fs.r.dark.size))} kept running by a backup`); }
+    else if (fs.ptOn && id === fs.pt) lines.push(`Backup partner: took over its links, load now ${LOAD(id) + LOAD(broken)}%`);
+    else if (fs.r.dark.has(id)) lines.push('Dark: no path left to the core');
+    else if (fs.r.takeover.has(id)) lines.push('Up through the backup partner');
+    else if (fs.r.rerouted.has(id)) lines.push('Up on its second uplink');
+    else lines.push('Not affected by this outage');
+  }
+  if (!(fs && fs.set.has(id))){
+    if (impact.has(id)) lines.push(`If it fails: ${fmt(impact.get(id))} dark, ${fmt(impactNone.get(id))} with no backups`);
+    else lines.push(`${TIERN[p.tier]} · ${String(p.region || '').replace('REGION_', 'Region ')} · ${up.get(id).length} uplink${up.get(id).length === 1 ? '' : 's'}`);
+  }
+  return {title, lines};
+}
+async function setHoverEdges(next){
+  const keep = new Set(next), old = hoverEdges.filter(e => !keep.has(e)), add = next.filter(e => !hoverEdges.includes(e));
+  hoverEdges = next;
+  if (old.length){
+    await api.style.clearEdgeStyles(old);
+    for (const e of old){ if (EC.has(e)) await api.style.setEdgeColor(e, EC.get(e)); if (EW.has(e)) await api.style.setEdgeWidth(e, EW.get(e)); }
+    const d = old.filter(e => ED.get(e)); if (d.length) await api.style.setEdgeDashed(d, true);
+  }
+  for (const e of add) await api.style.setEdgeColor(e, PINK);
+}
+function ensureCallout(){
+  if (calloutOn) return true;
+  try { api.layers.mount('twin-focus', () => KinevizGL.createFocusCalloutLayer({}), {...CALLOUT, nodes:[]}, {frame:true}); calloutOn = true; }
+  catch(e){ console.warn('focus callout unavailable', e); }
+  return calloutOn;
+}
+async function applyFocus(){
+  if (!api || busy) return;
+  const tok = ++focusTok, fs = failState();
+  let nodes = [], lit = [], edges = [];
+  if (hoverId && N.has(hoverId)){
+    const nb = visibleNeighbors(hoverId); nodes = [hoverId]; lit = nb.nodes; edges = nb.edges;
+  } else if (fs){
+    nodes = [...fs.set];
+    lit = [...fs.set, ...(fs.ptOn ? [fs.pt] : []), ...fs.r.dark, ...fs.r.takeover, ...fs.r.rerouted];
+  }
+  try { await setHoverEdges(edges); } catch(e){}
+  if (tok !== focusTok) return;
+  const o = {contextOpacity:0.25, contextEdgeOpacity:0.07, focusScale:1, duration:300};
+  if (lit.length){
+    try { fxId = fxId ? api.emphasis.retargetFocusContext(lit, o) : api.emphasis.focusContext(lit, o); }
+    catch(e){ try { fxId = api.emphasis.focusContext(lit, o); } catch(_){ fxId = null; } }
+  } else if (fxId){ try { api.emphasis.stop(fxId); } catch(e){} fxId = null; }
+  if (ensureCallout()){
+    calloutRev++;
+    try { api.layers.update('twin-focus', {...CALLOUT, nodes, revision:calloutRev, text:t => calloutText(t.id, fs)}); } catch(e){}
+  }
+}
+function queueFocus(ms = 60){ clearTimeout(focusTimer); focusTimer = setTimeout(() => { applyFocus(); }, ms); }
+function hoverNode(id){ if (id === hoverId) return; hoverId = id; queueFocus(id ? 60 : 160); }
+
 let both = false, noBackups = false;
 const brokenSet = () => new Set(both && partnerOf(broken) ? [broken, partnerOf(broken)] : [broken]);
 function failoverActs(){
@@ -6757,11 +6842,11 @@ async function showFailover(){
   layers(noBackups?['base','nobkp']:['base','pair']);
   await paint((id,p)=>set.has(id)?C.red:(ptOn&&id===pt)?C.grn:r.dark.has(id)?mix(C.red,C.bg,0.25):r.takeover.has(id)?C.grn:r.rerouted.has(id)?C.teal:mix(TIERC[p.tier],C.bg,0.6),
     (id,p)=>set.has(id)||(ptOn&&id===pt)?SIZE[p.tier]*1.6:(r.dark.has(id)||r.takeover.has(id)||r.rerouted.has(id))?SIZE[p.tier]*1.5:SIZE[p.tier]);
-  await api.style.clearEdgeStyles();
-  if(noBackups) await api.style.setEdgeDashed(backupEdgeIds,true);
-  for(const b of set) for(const c of down.get(b)){const e=upEdge.get(c+'>'+b);await api.style.setEdgeColor(e,C.red);await api.style.setEdgeDashed([e],true);}
-  if(ptOn){const e=pairEdge.get(broken); if(e){await api.style.setEdgeColor(e,C.grn); await api.style.setEdgeWidth(e,5);}}
-  for(const id of [...r.takeover,...r.rerouted]) for(const q of up.get(id)){if(set.has(q))continue; const e=upEdge.get(id+'>'+q); await api.style.setEdgeColor(e,r.takeover.has(id)?C.grn:C.teal); await api.style.setEdgeWidth(e,2.5);}
+  await eClear();
+  if(noBackups) await eDash(backupEdgeIds,true);
+  for(const b of set) for(const c of down.get(b)){const e=upEdge.get(c+'>'+b);await eColor(e,C.red);await eDash([e],true);}
+  if(ptOn){const e=pairEdge.get(broken); if(e){await eColor(e,C.grn); await eWidth(e,5);}}
+  for(const id of [...r.takeover,...r.rerouted]) for(const q of up.get(id)){if(set.has(q))continue; const e=upEdge.get(id+'>'+q); await eColor(e,r.takeover.has(id)?C.grn:C.teal); await eWidth(e,2.5);}
   const hl=[...set]; if(ptOn) hl.push(pt);
   await api.emphasis.highlightNodes(hl);
   setLegend(noBackups?[[C.red,'off or dark'],[mix(TIERC[2],C.bg,0.6),'unaffected']]:[[C.red,'off or dark'],[C.grn,'partner took over'],[C.teal,'moved to its second uplink'],[mix(TIERC[2],C.bg,0.6),'unaffected']]);
@@ -6803,8 +6888,8 @@ async function showStage(k, reveal){
   const added = new Set(s.key==='pairs' ? pairs.flat() : s.key==='lone' ? unpaired : s.key==='single' ? planUplinks : s.key==='room' ? [...hotIds] : []);
   const saved = new Set(p ? [...p.risk].filter(x => !s.risk.has(x)) : []);
   await paint((id,q)=>s.risk.has(id)?C.red:added.has(id)?C.teal:saved.has(id)?C.grn:C.dim,(id,q)=>SIZE[q.tier]*(s.risk.has(id)||added.has(id)?1.4:saved.has(id)?1.25:1));
-  if (s.st.pair) for (const e of pairEdgeIds) { await api.style.setEdgeColor(e, s.key==='room' && hotIds.has(e.slice(3).split('~')[0]) ? C.teal : C.grn); await api.style.setEdgeWidth(e, 4); }
-  if (s.st.second) await api.style.setEdgeDashed(backupEdgeIds, true);
+  if (s.st.pair) for (const e of pairEdgeIds) { await eColor(e, s.key==='room' && hotIds.has(e.slice(3).split('~')[0]) ? C.teal : C.grn); await eWidth(e, 4); }
+  if (s.st.second) await eDash(backupEdgeIds, true);
   const leg = s.risk.size ? [[C.red,'one failure can cut it off']] : []; if (added.size) leg.push([C.teal, s.added]); if (saved.size) leg.push([C.grn,'protected by this step']); leg.push([C.dim,'safe']);
   setLegend(leg);
   api.camera.flyToAll({duration:800});
@@ -6829,7 +6914,7 @@ function showCard(id){
   card.innerHTML=`<b>${esc(id)}</b><dl>${rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v??'')}</dd>`).join('')}</dl>`;
   card.className='on'; bindBody();
 }
-async function run(fn){try{await fn()}catch(e){console.error(e);document.getElementById('err').textContent='Something did not draw: '+e.message}}
+async function run(fn){busy++;try{await fn()}catch(e){console.error(e);document.getElementById('err').textContent='Something did not draw: '+e.message}finally{busy--; if(!busy) queueFocus(0);}}
 const rail=document.getElementById('rail');
 rail.innerHTML=SCENES.map((s,i)=>`<button data-i="${i}">${esc(s.tab)}</button>`).join('');
 rail.onclick=e=>{const b=e.target.closest('button[data-i]');if(b)go(+b.dataset.i,true)};
@@ -6921,7 +7006,7 @@ function flashKey(id){ const k=document.getElementById(id); if(!k) return; k.cla
 document.addEventListener('keydown',e=>{ if(e.altKey||e.ctrlKey||e.metaKey) return; if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return;
   if(e.key==='ArrowRight'){ e.preventDefault(); flashKey('kR'); step(1); }
   if(e.key==='ArrowLeft'){ e.preventDefault(); flashKey('kL'); step(-1); } });
-window.__twin={reach,reachStage,STAGES,showStage,newUp,impact,spof,atRisk,riskA,riskB,planUplinks,planPartners,impactNone,unpaired,hotPairs,bestDemo,pairs,SCENES,partnerOf,LOAD,singleHomed,dualHomed,go,showPart,PARTS,pickCat:(c)=>pickCat(c),get api(){return api}};
+window.__twin={hover:id=>hoverNode(id),reach,reachStage,STAGES,showStage,newUp,impact,spof,atRisk,riskA,riskB,planUplinks,planPartners,impactNone,unpaired,hotPairs,bestDemo,pairs,SCENES,partnerOf,LOAD,singleHomed,dualHomed,go,showPart,PARTS,pickCat:(c)=>pickCat(c),get api(){return api}};
 go(0);
 try{const ff=new FontFace('GLNetIcons',`url(${G.iconFont.url})`);ff.load().then(f=>document.fonts.add(f)).catch(()=>{});}catch(e){}
 function tierOfCat(c){const n=G.nodes.find(x=>x.category===c);return n?n.properties.tier:9}
@@ -6965,6 +7050,7 @@ else try{
         await api.style.setRelationshipColor('UPLINK','#4a63d8'); await api.style.setRelationshipColor('CORE_MESH','#9fb0ff'); await api.style.setRelationshipColor('TRACE',C.yel); await api.style.setRelationshipColor('BACKUP_PAIR','#6be39a');
         for(const [cat,icon] of Object.entries(ICONS)) await api.style.setCategoryIcon(cat,'net:'+icon);
         try{ api.style.setNodeHalo(ids.filter(id => tierOf(id) === 0), 0.8); }catch(e){}
+        try{ api.emphasis.onRestore(()=>{ fxId=null; if(!busy) queueFocus(120); }); }catch(e){}
         await placeNodes();
         tilt();
         await go(scene);
@@ -6973,8 +7059,9 @@ else try{
         setTimeout(async()=>{ if(!placedOk()){ await placeNodes(); await api.camera.flyToAll(); } }, 2500);
       }catch(e){say('Something did not draw: '+e.message)}
     },
-    onNodeClick:e=>showCard(e.nodeId),
-    onBackgroundClick:()=>showCard(null)
+    onNodeHover:e=>hoverNode(e&&e.nodeId?e.nodeId:null),
+    onNodeClick:e=>{showCard(e.nodeId); hoverNode(e.nodeId);},
+    onBackgroundClick:()=>{showCard(null); hoverNode(null);}
   });
   setTimeout(()=>{
     if(api) return;
