@@ -222,6 +222,7 @@ aside#panel::-webkit-scrollbar-thumb,#key::-webkit-scrollbar-thumb{background:#4
   header h1{font-size:16px}
   main{grid-template-columns:minmax(0,1fr) minmax(260px,42%);grid-template-rows:minmax(0,1fr)}
   aside{border-top:0;border-left:1px solid var(--line);padding:10px 14px 0}
+  .nav{margin:0 -14px;padding-left:14px;padding-right:14px}
   aside h2{font-size:20px}
   #legend{display:none}
 }
@@ -231,8 +232,145 @@ aside#panel::-webkit-scrollbar-thumb,#key::-webkit-scrollbar-thumb{background:#4
 .spinbtn svg{width:16px;height:16px;flex:none}
 .spinbtn .ion{display:none}.spinbtn[aria-pressed="true"] .ion{display:inline}.spinbtn[aria-pressed="true"] .ioff{display:none}
 @media(max-width:900px){.spinbtn{right:8px;bottom:8px;font-size:12px;min-height:32px;padding:5px 10px 5px 8px}}
+/* site trace and fix comparison */
+.syn{display:inline-block;font-size:11px;font-weight:600;line-height:1.4;color:var(--yel);border:1px dashed rgba(247,228,99,.65);border-radius:4px;padding:0 4px;margin-left:4px;vertical-align:1px;white-space:nowrap;cursor:help}
+.fig.org{border-color:#ff9f6b}
+.fig.sm b{font-size:18px;line-height:1.25;overflow-wrap:anywhere}
+.seg{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 0}
+.seg .lbl{flex-basis:100%;font-size:13px;color:var(--mute)}
+.chip{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;font:600 13px/1.2 "Red Hat Text",system-ui;cursor:pointer;min-height:38px;text-align:center}
+.chip small{display:block;font-weight:400;font-size:11px;opacity:.8}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:hover:not([aria-pressed="true"]){border-color:var(--ink)}
+.pathrow{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-size:13px;margin-top:6px}
+.pathrow .arr{color:var(--mute)}
+.pathrow .pnode{border:1px dashed var(--line);border-radius:999px;padding:6px 12px;text-align:center;line-height:1.2;font-weight:600}
+.pathrow .pnode small{display:block;font-weight:400;font-size:11px;color:var(--mute)}
+.tl{list-style:none;padding:0;margin:6px 0 0;display:grid;gap:6px}
+.tl li{margin:0}
+.tl button{width:100%;text-align:left;display:grid;grid-template-columns:22px minmax(0,1fr);gap:2px 8px;align-items:start;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:transparent;color:var(--ink);font:inherit;font-size:13px;line-height:1.4;cursor:pointer}
+.tl button[aria-pressed="true"]{border-color:var(--teal);background:rgba(79,193,198,.12)}
+.tl .n{font-weight:700;color:var(--mute);text-align:center}
+.tl .note{font-size:12px}
+.stt{display:inline-block;border-radius:999px;padding:0 8px;font-size:12px;font-weight:700;line-height:1.6;color:#0b1433;white-space:nowrap;vertical-align:1px}
+.stt.primary{background:#9fb0ff}.stt.backup{background:#6be39a}.stt.unknown{background:#f7e463}.stt.over{background:#ff9f6b}.stt.dark,.stt.off{background:#e8452c;color:#fff}
+.capr{border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:6px;font-size:13px}
+.capbar{position:relative;height:14px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin:8px 0 4px}
+.capbar i{position:absolute;top:0;bottom:0}
+.capbar .b{background:#4fc1c6}.capbar .m{background:#ff9f6b}.capbar .x{background:repeating-linear-gradient(45deg,#e8452c 0 4px,#7a1f14 4px 8px)}
+.capbar .u{background:repeating-linear-gradient(45deg,rgba(247,228,99,.55) 0 4px,transparent 4px 8px)}
+.capbar .cap{width:2px;background:var(--ink)}
+.capkey{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12px;color:var(--mute)}
+.capkey i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.cmp{overflow-x:auto;margin-top:8px;-webkit-overflow-scrolling:touch}
+.cmp table{font-size:13px;min-width:300px}
+.cmp thead th:first-child{text-align:left}
+.cmp caption{text-align:left;caption-side:bottom;padding-top:6px}
+.cmp th{font-weight:600;text-align:right;padding:6px 3px;color:var(--mute);border-bottom:1px solid var(--line);white-space:nowrap}
+.cmp tbody th{text-align:left;color:var(--ink);font-weight:400;white-space:normal}
+.cmp td.n{white-space:normal;padding:6px 3px}
+.cmp td small{display:block;font-size:11px;color:var(--mute)}
+.cmp td small.good{color:#6be39a}.cmp td small.bad{color:#ff9f6b}
+.cmp th.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--teal)}
+.why{display:grid;gap:6px;margin-top:8px}
+.why > div{border-left:3px solid var(--line);padding:2px 0 2px 8px;font-size:13px}
+.why > div.dark{border-color:var(--red)}.why > div.over{border-color:#ff9f6b}.why > div.unknown{border-color:var(--yel)}
+.verdict li{font-size:14px}
+@media(max-width:900px){.chip{min-height:40px}.fig.sm b{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.rail.peek button,.readmore .rmchev,.coachhead .cube,.tut .mv{animation:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.treebox{border:1px solid var(--yel);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.treebox[hidden]{display:none}
+.tbhead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tbhead .btn{min-height:36px;padding:7px 12px;font-size:13px}
+.tbtitle{margin:0;color:var(--ink);font-size:17px}
+.tleg{list-style:none;padding:0!important;margin:0;font-size:13px}
+.tleg li{display:flex;align-items:center;gap:8px;margin:3px 0}
+.tleg i{flex:none;width:10px;height:10px;border-radius:50%}
+.tleg b{margin-left:auto;font-variant-numeric:tabular-nums}
+.cardacts{margin-top:10px}
+.cardacts .btn{min-height:38px;padding:8px 12px;font-size:13px}
+.treebar{position:absolute;left:12px;top:12px;z-index:3;display:flex;align-items:center;gap:10px;max-width:calc(100% - 300px);background:rgba(11,20,51,.9);border:1px solid var(--yel);border-radius:999px;padding:4px 4px 4px 14px;font-size:13px;color:var(--ink)}
+.treebar[hidden]{display:none}
+.branchview{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;background:rgba(11,20,51,.97);padding:10px 12px 8px;gap:6px}
+.branchview[hidden]{display:none}
+.bvhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.bvtitle{display:flex;flex-direction:column;min-width:0}.bvtitle b{font:600 15px "Red Hat Display",system-ui;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bvtools{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+.bvtools .btn{min-height:36px;padding:6px 12px;font-size:14px}
+.bvcounts{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--mute)}
+.bvcounts i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.bvcounts b{color:var(--ink);margin-left:3px}
+.bvbody{flex:1;min-height:0;overflow:auto;border:1px solid var(--line);border-radius:8px;background:#0b1433;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.bvbody svg{display:block}
+.bvbody .bvid{fill:#eef1ff;font:600 13px "Red Hat Text",system-ui,sans-serif;dominant-baseline:middle}
+.bvbody .bvsub{fill:#a7b1dc;font:12px "Red Hat Text",system-ui,sans-serif;dominant-baseline:middle}
+.bvbody .bvn{cursor:pointer;outline:none}
+.bvbody .bvic{fill:#0b1433;font:15px GLNetIcons;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.bvbody .bvn:hover .bvid,.bvbody .bvn.on .bvid,.bvbody .bvn:focus-visible .bvid{fill:#f7e463}
+.bvbody .bvn.on circle{stroke:#f7e463}
+.bvtools select{min-height:36px;max-width:220px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font:inherit;font-size:13px}
+.bvtools [hidden]{display:none}
+.bvbody .bvdep{cursor:pointer;outline:none}
+.bvbody .bvdep rect{fill:rgba(247,228,99,.14);stroke:#f7e463;stroke-width:1.2}
+.bvbody .bvdep text{fill:#f7e463;font:600 11.5px "Red Hat Text",system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
+.bvbody .bvdep:hover rect,.bvbody .bvdep:focus-visible rect{fill:#f7e463}
+.bvbody .bvdep:hover text,.bvbody .bvdep:focus-visible text{fill:#0b1433}
+.bvbody .bvn:focus-visible circle{stroke:#f7e463;stroke-width:3}
+.bvbody .bvnone text{fill:#7d88b8;font:italic 11.5px "Red Hat Text",system-ui,sans-serif;dominant-baseline:central}
+.bvmenu{position:absolute;z-index:6;min-width:220px;background:var(--panel);border:1px solid var(--yel);border-radius:10px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:2px}
+.bvmenu[hidden]{display:none}
+.bvmhead{font-size:12px;color:var(--mute);padding:4px 8px 6px;border-bottom:1px solid var(--line);margin-bottom:2px}
+.bvmenu button{min-height:38px;text-align:left;background:transparent;color:var(--ink);border:0;border-radius:6px;padding:6px 10px;font:inherit;font-size:14px;cursor:pointer}
+.bvmenu button:hover,.bvmenu button:focus-visible{background:rgba(247,228,99,.16);outline:none}
+.bvmnone{padding:6px 10px;font-size:13px;color:var(--mute);font-style:italic}
+.bvkeys{margin:0;font-size:11.5px;color:var(--mute)}.bvkeys b{color:#f7e463;font-weight:600}
+#stage.tree3d .treebar{border-color:var(--teal)}
+/* in the 3D tree the canvas starts below the bar, so the bar never covers a device */
+#stage.tree3d #gl{top:62px;bottom:auto;height:calc(100% - 62px)}
+/* the 2D view stops above the Kineviz.gl credit, and the spin button steps aside while a tree is open */
+#stage.treemode .branchview{bottom:30px}
+.panelgrip{display:none}
+.focuschip{display:none}
+@media(max-width:900px){.focuschip:not([hidden]){display:block;position:absolute;left:8px;bottom:7px;right:150px;z-index:3;font-size:12px;line-height:1.3;color:#ffd3e2;background:rgba(11,20,51,.9);border:1px solid #ff6b9a;border-radius:10px;padding:4px 9px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}}
+/* taps on buttons and the page never trigger the browser's double-tap zoom; pinch zoom still works */
+html,body,button,select,a,[role=button],.rail,.btn,.chip,#bvBody{touch-action:manipulation}
+@media(max-width:900px){
+  .panelgrip{display:flex;justify-content:center;align-items:center;position:sticky;top:-14px;z-index:4;margin:-14px -16px 0;height:26px;flex:none;background:var(--panel);cursor:ns-resize;touch-action:none}
+  .panelgrip span{width:44px;height:5px;border-radius:3px;background:#4a5aa8}
+  .panelgrip:focus-visible span,.panelgrip.drag span{background:var(--teal)}
+}
+/* phones: the legend and the device key sit in a strip above the graph, the spin button and the device pill in a strip below it, so nothing covers a device */
+@media(max-width:900px){
+  #gl{top:44px;bottom:auto;height:calc(100% - 90px)}
+  #legend span{flex:none}
+  #legend{top:6px;left:8px;right:150px;bottom:auto;max-width:none;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none;pointer-events:auto;padding:5px 8px}
+  #legend::-webkit-scrollbar{display:none}
+  #key{top:6px}
+  .spinbtn{bottom:7px}
+  .pickbar{top:auto!important;bottom:7px!important;left:8px;max-width:calc(100% - 150px)}
+  #stage.treemode #gl{top:0;height:100%}
+  #stage.tree3d #gl{top:62px;height:calc(100% - 62px)}
+}
+#stage.treemode .spinbtn{display:none}
+.bvnote{margin:0 0 0 70px;font-size:11px;color:var(--mute)}
+@media(max-width:900px){.branchview{padding:8px}.bvtitle b{font-size:14px}.bvnote{margin-left:0;font-size:10px}main:has(#stage.treemode){grid-template-rows:minmax(0,8fr) minmax(0,2fr)}.bvkeys,.bvnote{display:none}.bvhead{gap:4px}.bvtools{flex-wrap:wrap;gap:4px}.bvtools .btn{min-height:32px;padding:4px 9px;font-size:12px;white-space:nowrap}.bvtools select{min-height:32px;max-width:150px;font-size:12px}.bvcounts{font-size:11px;gap:2px 10px}.branchview{gap:4px}#stage.treemode .treebar{top:8px;bottom:auto}#stage.treemode #legend,#stage.treemode #key{display:none}main:has(#stage.treemode) .acts{display:none}}
+#stage.treemode .branchview:not([hidden])~.treebar{display:none}
+
+.tbranches{display:grid;gap:4px;max-height:260px;overflow-y:auto;overscroll-behavior:contain}
+.tbr{display:grid;grid-template-columns:minmax(0,1fr) auto 34px;align-items:center;gap:8px;min-height:38px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.tbr span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tbr[aria-pressed="true"]{border-color:var(--yel);background:rgba(247,228,99,.10)}
+.tbr b{text-align:right;font-variant-numeric:tabular-nums}
+.tdots{display:flex;align-items:center;gap:3px;color:var(--mute);font-size:12px;white-space:nowrap}
+.tdots i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:4px}
+.treebar .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.treebar .btn[hidden]{display:none}
+
+#stage.treemode .pickbar{display:none}
+.treebar span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.treebar .btn{min-height:34px;padding:6px 12px;font-size:13px;border-radius:999px}
+@media(max-width:900px){.treebar{top:auto;bottom:8px;left:8px;max-width:calc(100% - 16px)}#stage.treemode .spinbtn{display:none}}
 </style>
 </head>
 <body>
@@ -259,15 +397,17 @@ aside#panel::-webkit-scrollbar-thumb,#key::-webkit-scrollbar-thumb{background:#4
 <g class="st pan"><g class="mv slide"><path d="M220 32l24 13v28l-24 13-24-13V45zM196 45l24 13 24-13M220 58v28" fill="none" stroke="#4fc1c6" stroke-width="2.2" stroke-linejoin="round"/></g></g>
 <g class="st zoom"><g class="mv grow"><path d="M220 32l24 13v28l-24 13-24-13V45zM196 45l24 13 24-13M220 58v28" fill="none" stroke="#4fc1c6" stroke-width="2.2" stroke-linejoin="round"/></g></g>
 </svg>
-<p class="tcap" id="tcap" aria-live="polite"></p><button class="coachok" id="coachok" type="button">Got it</button><p class="ckeys" id="ckeys">Tip: press <kbd>&larr;</kbd> <kbd>&rarr;</kbd> to move between scenes.</p></div></div><div id="legend"></div><button class="readmore" id="readmore" type="button" aria-label="Scroll down to read about this scene"><span class="rmchev" aria-hidden="true">&#9662;</span><span id="rmtext">Read about this scene</span></button><details id="key" open><summary><span class="ktitle">Device icons</span><span class="ktoggle"><span class="khide">Hide</span><span class="kshow">Show</span><span class="kchev" aria-hidden="true">&#9662;</span></span></summary><ul id="keylist"></ul></details><button class="spinbtn" id="spinbtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4h-4"/></svg><span class="ion">Stop spinning</span><span class="ioff">Spin the tower</span></button></div>
+<p class="tcap" id="tcap" aria-live="polite"></p><button class="coachok" id="coachok" type="button">Got it</button><p class="ckeys" id="ckeys">Tip: press <kbd>&larr;</kbd> <kbd>&rarr;</kbd> to move between scenes.</p></div></div><div id="legend"></div><div class="focuschip" id="focuschip" hidden aria-live="polite"></div><section class="branchview" id="branchview" hidden aria-label="Branch in 2D"><div class="bvhead"><div class="bvtitle"><span class="kicker" id="bvKicker">Branch in 2D</span><b id="bvTitle"></b></div><div class="bvtools"><button class="btn ghost" id="bvBack" type="button" hidden></button><button class="btn ghost" id="bvOut" type="button" aria-label="Zoom out">&minus;</button><span id="bvZoomVal">100%</span><button class="btn ghost" id="bvIn" type="button" aria-label="Zoom in">+</button><select id="bvJump" aria-label="Jump to a branch"></select><button class="btn" id="bvClose" type="button">Whole tree</button><button class="btn ghost" id="bv3D" type="button">See it on the 3D tower</button><button class="btn ghost" id="bvExit" type="button">Back to the tower</button></div></div><div class="bvcounts" id="bvCounts"></div><p class="bvkeys">Click a device for its record · <b>N below ▸</b> opens its own tree · arrow keys move through the tree · right-click, long-press or the Menu key for options</p><div class="bvbody" id="bvBody" tabindex="0"></div><div class="bvmenu" id="bvMenu" role="menu" hidden></div><p class="bvnote">Sample data: Google's Spanner twin sample with staged uplinks and backups. Colours say what the reachability test finds if the picked device is switched off.</p></section><div class="treebar pickbar" id="pickbar" hidden><span id="pickbarText"></span><button class="btn" id="pickbarBtn" type="button">Show what depends on it (2D)</button></div><div class="treebar" id="treebar" hidden role="status"><span id="treebarText"></span><button class="btn ghost" id="treebar3D" type="button">See it on the 3D tower</button><button class="btn ghost" id="treebarWhole" type="button" hidden>Whole tree</button><button class="btn" id="treebarBtn" type="button">Back to the tower</button></div><button class="readmore" id="readmore" type="button" aria-label="Scroll down to read about this scene"><span class="rmchev" aria-hidden="true">&#9662;</span><span id="rmtext">Read about this scene</span></button><details id="key" open><summary><span class="ktitle">Device icons</span><span class="ktoggle"><span class="khide">Hide</span><span class="kshow">Show</span><span class="kchev" aria-hidden="true">&#9662;</span></span></summary><ul id="keylist"></ul></details><button class="spinbtn" id="spinbtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4h-4"/></svg><span class="ion">Stop spinning</span><span class="ioff">Spin the tower</span></button></div>
   <aside id="panel" aria-live="polite">
+    <div class="panelgrip" id="panelgrip" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="Drag up or down to give the text more or less room"><span></span></div>
     <div class="kicker" id="kicker"></div>
     <h2 id="title"></h2>
     <p class="lead" id="lead"></p>
+    <section class="treebox" id="treebox" hidden aria-label="2D dependency tree"></section>
     <div id="body"></div>
     <div id="card"></div>
     <div id="err"></div>
-    <p class="note" id="datanote">Data: Google's public Spanner network digital twin sample (1,000 devices). The outage and backup scenes run on a staged copy of its links, with backup pairs, loads and second uplinks added for the demo. Built with Kineviz.gl.</p>
+    <p class="note" id="datanote">Data: Google's public Spanner network digital twin sample (1,000 devices). The outage, trace and backup scenes run on a staged copy of its links, with backup pairs, loads and second uplinks added for the demo. Capacities, demand changes and planned fixes are synthetic, marked <span class="syn">staged</span> or <span class="syn">synthetic</span>, and are not operator data. Built with Kineviz.gl.</p>
     <div class="nav"><span class="keyhint" id="keyhint">Use <kbd id="kL" aria-hidden="true">&larr;</kbd> <kbd id="kR" aria-hidden="true">&rarr;</kbd> on your keyboard to move between scenes</span><div class="acts" id="acts"></div><button class="btn ghost" id="prev">Previous</button><button class="btn" id="next">Next</button></div>
   </aside>
 </main>
@@ -6573,6 +6713,181 @@ const topCauses = Object.entries(causes).sort((a,b)=>b[1]-a[1]).slice(0,4);
 const fig = (v,l,cls='') => `<div class="fig ${cls}"><b>${v}</b><span>${l}</span></div>`;
 const nice = c => c.toLowerCase().replace(/_/g,' ');
 
+/* ---- Site trace and what-if model: plain functions over the staged twin, nothing drawn here ----
+   STAGED AND SYNTHETIC, NOT OPERATOR DATA. Partners and loads exist only for core and aggregation routers and are staged for the demo.
+   Assumptions, each shown in the page where it is used:
+   - a router's capacity is 100% of one router (CAP); a load is a staged share of it;
+   - a demand change scales every staged load by the same factor;
+   - when a router fails, its whole staged load moves to its partner;
+   - plan step 3 ("room") is modelled as half again the capacity on each busy pair (ROOM_CAP), a synthetic figure;
+   - a planned stand-in partner starts empty (STANDIN_BASE);
+   - access devices and sites carry no load or capacity data, so a backup link through them is reported as unknown, never as safe. */
+const CAP = 100, ROOM_CAP = 150, STANDIN_BASE = 0;
+const DEMANDS = [{f:1, name:'Baseline'}, {f:1.1, name:'+10%'}, {f:1.25, name:'+25%'}, {f:1.5, name:'+50%'}];
+const upMain = new Map(), upBk = new Map();
+for (const e of G.edges) if (e.relationship === 'UPLINK') (e.properties.path === 'main' ? upMain : upBk).set(e.source, e.target);
+const newUpOf = new Map(); for (const [p, cs] of newUp) for (const c of cs) newUpOf.set(c, p);
+const hasLoad = id => typeof (N.get(id) || {}).load === 'number';
+const FIXES = [
+ {key:'today', short:'Today', name:'Staged today', what:'Backup pairs and second uplinks as staged, with no plan step added.'},
+ {key:'partners', short:'Fix A', name:'Partners for lone routers', what:`A new stand-in partner for each of the ${fmt(unpaired.length)} core and aggregation routers that have none (plan step 1).`},
+ {key:'uplinks', short:'Fix B', name:'Second uplinks', what:`A second uplink for ${fmt(planUplinks.length)} single-homed devices, each to a safe router in its region (plan step 2).`},
+ {key:'room', short:'Fix C', name:'Room in busy pairs', what:`Half again the capacity on both routers of the ${fmt(hotPairs.length)} busiest pairs (plan step 3; the +50% is a synthetic figure).`},
+];
+const isStandin = r => r.startsWith('standin:');
+const nameOf = r => isStandin(r) ? `a stand-in for ${r.slice(8)}` : r;
+/* staged loads are whole percents and demand factors have at most two decimals, so two decimals keep every sum on the page exact */
+const pct = v => v == null ? 'unknown' : `${+v.toFixed(2)}%`;
+const pctS = v => v == null ? 'unknown' : `${v < 0 ? '−' : ''}${+Math.abs(v).toFixed(2)}%`;
+function primaryPath(site){ const p = [site]; for (let c = upMain.get(site); c; c = upMain.get(c)) p.push(c); return p; }
+/* where each staged load sits once the failure has moved it: a failed router's load goes to its partner, or to its planned stand-in */
+function loadsFor(sc){
+  const f = sc.demand, base = new Map(), moved = new Map(), cap = new Map(), from = new Map(), res = new Map();
+  for (const id of ids) if (hasLoad(id) && !sc.broken.has(id)) { base.set(id, f*LOAD(id)); moved.set(id, 0); cap.set(id, sc.fix === 'room' && hotIds.has(id) ? ROOM_CAP : CAP); }
+  for (const x of sc.broken) {
+    if (!hasLoad(x)) continue;
+    const pt = partnerOf(x); let to = null;
+    if (pt && !sc.broken.has(pt)) to = pt;
+    else if (!pt && sc.fix === 'partners' && unpairedSet.has(x)) { to = 'standin:' + x; base.set(to, f*STANDIN_BASE); moved.set(to, 0); cap.set(to, CAP); }
+    if (to) { moved.set(to, moved.get(to) + f*LOAD(x)); from.set(to, [...(from.get(to) || []), x]); }
+  }
+  for (const [r, b] of base) res.set(r, b + moved.get(r));
+  return {base, moved, cap, from, res};
+}
+/* the ways a device can reach the tier above: its main uplink, its second uplink, a partner covering a failed router, a planned stand-in or a planned uplink.
+   This is the same rule as reach() and reachStage(), walked upward from one device. */
+function hopsFrom(c, sc){
+  const B = sc.broken, out = [];
+  const via = (p, link) => {
+    if (!p) return;
+    if (!B.has(p)) { out.push({from:c, to:p, kind:link, link}); return; }
+    if (link === 'newUplink') return;
+    const pt = partnerOf(p);
+    if (pt && !B.has(pt)) out.push({from:c, to:pt, kind:'takeover', for:p, link});
+    else if (!pt && sc.fix === 'partners' && unpairedSet.has(p)) out.push({from:c, to:'standin:' + p, kind:'standin', for:p, link});
+  };
+  via(upMain.get(c), 'main');
+  via(upBk.get(c), 'second');
+  if (sc.fix === 'uplinks') via(newUpOf.get(c), 'newUplink');
+  return out;
+}
+const RANK = {ok:0, unknown:1, over:2};
+function hopState(h, L){
+  /* traffic moved onto a second or planned uplink has no staged size, so that hop is unknown even when the router above has a staged load
+     (then its load is shown as "before this traffic"); a main link, a partner and a stand-in carry staged loads that the model can add up */
+  const moves = h.kind === 'second' || h.kind === 'newUplink';
+  if (L.res.has(h.to)) { const res = L.res.get(h.to), cap = L.cap.get(h.to); return {state: res > cap ? 'over' : moves ? 'unknown' : 'ok', res, cap, head: cap - res, base: L.base.get(h.to), moved: L.moved.get(h.to), partial: moves}; }
+  return {state: h.kind === 'main' ? 'ok' : 'unknown', res:null, cap:null, head:null, base:null, moved:null, partial:false};
+}
+/* the way up the network actually takes, in failover order: the main uplink (or the failed router's partner or stand-in taking over its links),
+   then the second uplink, then a planned uplink. Failover does not steer around a busy router, so an overloaded partner is reported, not avoided. */
+function bestRoute(c, sc, L, memo){
+  if (memo.has(c)) return memo.get(c);
+  let best = null;
+  if (tierOf(c) === 0) best = {hops:[], worst:'ok', backups:0};
+  else for (const h of hopsFrom(c, sc)) {
+    const next = bestRoute(h.kind === 'standin' ? h.for : h.to, sc, L, memo);
+    if (!next) continue;
+    const hop = {...h, ...hopState(h, L)};
+    best = {hops:[hop, ...next.hops], worst: RANK[hop.state] > RANK[next.worst] ? hop.state : next.worst, backups: next.backups + (h.kind === 'main' ? 0 : 1)};
+    break;
+  }
+  memo.set(c, best); return best;
+}
+/* run the model for one scenario: which devices are off, the demand factor and one fix (never several: fixes are compared independently) */
+function evaluate(scIn){
+  const sc = {fix:'today', demand:1, ...scIn, broken:new Set(scIn.broken || [])};
+  const L = loadsFor(sc), memo = new Map(), st = new Map(), route = new Map();
+  const count = {primary:0, backup:0, unknown:0, over:0, dark:0, off:sc.broken.size};
+  for (const id of ids) {
+    if (sc.broken.has(id)) { st.set(id, 'off'); continue; }
+    const r = bestRoute(id, sc, L, memo); route.set(id, r);
+    const s = !r ? 'dark' : r.worst === 'over' ? 'over' : r.worst === 'unknown' ? 'unknown' : r.backups ? 'backup' : 'primary';
+    st.set(id, s); count[s]++;
+  }
+  const carriers = [...L.res.keys()].filter(r => L.moved.get(r) > 0)
+    .map(r => ({id:r, name:nameOf(r), base:L.base.get(r), moved:L.moved.get(r), res:L.res.get(r), cap:L.cap.get(r), head:L.cap.get(r) - L.res.get(r), from:L.from.get(r) || []}));
+  const worstHead = carriers.length ? Math.min(...carriers.map(c => c.head)) : null;
+  return {sc, L, st, route, count, up: ids.length - sc.broken.size - count.dark, carriers, worstHead};
+}
+const STATUS = {
+ primary:{name:'Up on its primary path', short:'Up, primary', tiny:'Primary'},
+ backup:{name:'Up on a backup that has headroom', short:'Up, on backup', tiny:'Backup'},
+ unknown:{name:'Up on a backup link with no capacity data', short:'Unknown', tiny:'Unknown'},
+ over:{name:'Up, but a router on its path is over capacity', short:'Over capacity', tiny:'Over'},
+ dark:{name:'Dark: no path left to the core', short:'Dark', tiny:'Dark'},
+ off:{name:'Switched off', short:'Off', tiny:'Off'},
+};
+/* why a device is not safely up, in words: a group label (no device names) and a sentence naming the devices */
+function whyOf(id, E){
+  const s = E.st.get(id), sc = E.sc, B = sc.broken;
+  if (s === 'over') { const h = E.route.get(id).hops.find(x => x.state === 'over');
+    return {code:'over', label:'A router on its path is over capacity', text:`${nameOf(h.to)} would run at ${pct(h.res)} of its ${pct(h.cap)} capacity${h.moved ? `, ${pct(h.moved)} of it moved from ${(E.L.from.get(h.to) || []).join(' and ')}` : ''}.`}; }
+  if (s === 'unknown') { const h = E.route.get(id).hops.find(x => x.state === 'unknown');
+    return {code:'unknown', label:'Up on a backup link the twin has no capacity data for', text:`Up through ${h.kind === 'newUplink' ? 'a planned' : 'its second'} uplink from ${h.from} to ${nameOf(h.to)}. The twin has no demand or capacity data for that link, so it cannot say whether it holds.`}; }
+  if (s !== 'dark') return null;
+  const lost = p => {
+    if (B.has(p)) { const pt = partnerOf(p);
+      if (pt) return B.has(pt) ? {k:'pairOff', t:`${p} and its partner ${pt} are both off`} : {k:'cutUp', t:`${p} is off and its partner ${pt} is cut off further up`};
+      if (sc.fix === 'partners' && unpairedSet.has(p)) return {k:'cutUp', t:`${p} is off and its stand-in is cut off further up`};
+      return {k:'noPartner', t:`${p} is off and has no backup partner`}; }
+    return {k:'cutUp', t:`${p} is cut off further up`};
+  };
+  const m = lost(upMain.get(id)), bp = upBk.get(id) || (sc.fix === 'uplinks' ? newUpOf.get(id) : null), b = bp ? lost(bp) : null;
+  const ML = {noPartner:'Its router is off and has no partner', pairOff:'Both routers of its pair are off', cutUp:'Its router is cut off further up'};
+  return {code:`${m.k}|${b ? b.k : 'none'}`, label: ML[m.k] + (b ? ', and its second uplink is lost too' : ', and it has no second uplink'),
+    text:`Main uplink: ${m.t}. ${b ? `Second uplink: ${b.t}.` : 'It has no second uplink.'}`};
+}
+function whyGroups(E){
+  const g = new Map();
+  for (const [id, s] of E.st) { if (s === 'primary' || s === 'backup' || s === 'off') continue;
+    const w = whyOf(id, E); if (!g.has(w.code)) g.set(w.code, {code:w.code, status:s, label:w.label, ids:[]}); g.get(w.code).ids.push(id); }
+  const order = {dark:0, over:1, unknown:2};
+  return [...g.values()].sort((a, b) => order[a.status] - order[b.status] || b.ids.length - a.ids.length);
+}
+/* the site trace: the same site under the primary failure, then (optionally) its backup failing too, then (optionally) a demand change */
+function traceSite(site, failAt, o = {}){
+  const demand = o.demand || 1, stages = [];
+  const add = (key, title, broken, f) => { const E = evaluate({broken, demand:f, fix:'today'}); const s = {key, title, E, status:E.st.get(site), route:E.route.get(site)}; stages.push(s); return s; };
+  add('normal', 'A normal day', [], 1);
+  const s1 = add('fail', `${failAt} fails`, [failAt], 1);
+  const firstBackup = r => r ? r.hops.find(h => h.kind !== 'main') || null : null;
+  const backup = firstBackup(s1.route);
+  let last = s1;
+  if (o.backupFails) {
+    if (backup && !isStandin(backup.to)) last = add('backupFail', `${backup.to}, the backup, fails too`, [failAt, backup.to], 1);
+    else stages.push({key:'backupFail', title:'The backup fails too', E:null, status:s1.status, route:s1.route, note: backup ? '' : 'There is no backup to fail: the site already went dark.'});
+  }
+  if (demand !== 1) last = add('demand', `Demand ${DEMANDS.find(d => d.f === demand)?.name || demand + 'x'} on the same failure`, [...last.E.sc.broken], demand);
+  return {site, failAt, path: primaryPath(site), backup, stages, final:last};
+}
+/* known example: a radio-side site whose aggregation router is paired, with a pair that fits today but not at +25% demand,
+   and whose access router has a second uplink, so a backup failure moves it onto a link with no capacity data */
+const exampleSite = (() => {
+  const ok = ids.filter(id => {
+    if (tierOf(id) !== 3) return false;
+    const [, a, x] = primaryPath(id), y = x && partnerOf(x);
+    if (!a || !x || tierOf(x) !== 1 || !y) return false;
+    const sum = LOAD(x) + LOAD(y);
+    return sum <= CAP && sum * 1.25 > CAP && upBk.get(a) && upBk.get(a) !== y;
+  });
+  return ok.sort((p, q) => (N.get(q).type === 'CELL_SITE') - (N.get(p).type === 'CELL_SITE') || p.localeCompare(q))[0] || ids.find(id => tierOf(id) === 3);
+})();
+/* failure presets for comparing fixes, each one picked from the data so that one of the fixes has something to change */
+function fixPresets(tr){
+  const lone = [...unpaired].sort((a, b) => impact.get(b) - impact.get(a))[0];
+  const busy = hotPairs.length ? hotPairs[0][0] : null;
+  const acc = ids.filter(id => tierOf(id) === 2).sort((a, b) => impact.get(b) - impact.get(a) || a.localeCompare(b))[0];
+  const out = [];
+  if (tr) out.push({key:'trace', name:'Your traced failure', broken:[...tr.final.E.sc.broken], demand:tr.final.E.sc.demand,
+    what:`The last step of the site trace: ${[...tr.final.E.sc.broken].join(' and ')} off at ${DEMANDS.find(d => d.f === tr.final.E.sc.demand)?.name.toLowerCase() || ''} demand.`});
+  if (lone) out.push({key:'lone', name:'A lone router fails', broken:[lone], demand:1, what:`${lone}, the router with no partner whose failure cuts off the most devices.`});
+  if (acc) out.push({key:'access', name:'An access router fails', broken:[acc], demand:1, what:`${acc}, the access device whose failure cuts off the most devices.`});
+  if (busy) out.push({key:'busy', name:'A busy pair loses a router', broken:[busy], demand:1, what:`${busy}, in the busiest pair, so ${partnerOf(busy)} carries both loads.`});
+  return out;
+}
+/* END TRACE MODEL */
+
 let api = null, layerFilter = null, broken = null, scene = 0, keyCat = null, keyRipple = null;
 const legend = document.getElementById('legend');
 function setLegend(items){legend.innerHTML = items.map(([c,l]) => `<span><i style="background:${c}"></i>${esc(l)}</span>`).join('');}
@@ -6612,7 +6927,7 @@ const TILT = 0.45;
 function tilt(){ try{ const v = api.camera.getViewState(); api.camera.setViewState({...v, rotation:{x:TILT, y:(v.rotation&&v.rotation.y)||0, z:0}}); }catch(e){} }
 let flowIds = null, spinPref = true, spinning = false;
 function syncSpin(){ const b=document.getElementById('spinbtn'); if(b) b.setAttribute('aria-pressed', spinning?'true':'false'); }
-function setSpin(on){ spinning = !!on; try{ api && api.camera.setAutoRotate(spinning, 0.0015); }catch(e){} syncSpin(); }
+function setSpin(on){ spinHeld = false; clearTimeout(spinResume); spinning = !!on; try{ api && api.camera.setAutoRotate(spinning, 0.0015); }catch(e){} syncSpin(); }
 document.getElementById('spinbtn').onclick = () => { if(!api) return; spinPref = !spinning; setSpin(spinPref); };
 function ambient(){
   /* the tower slowly turns, traffic flows up the uplinks, and the core backbone glows */
@@ -6709,6 +7024,9 @@ const SCENES = [
  {key:'failover', act:'Act 2 · An outage', tab:'Switch off a router', title:'Switch off a router and its backup takes over',
   lead:'Pick a router and switch it off. Its backup partner picks up its links (green), devices with a second uplink move onto it (teal), and only devices left with no backup go dark (red). The buttons at the bottom replay the same failure with no backups, or with both routers in the pair off.',
   body:()=>failoverBody(), acts:()=>failoverActs(), run: async()=>{if(!broken){broken=bestDemo; both=false; noBackups=false;} await showFailover();}},
+ {key:'trace', act:'Act 2 · An outage', tab:'Trace a site', title:'Follow one site from its primary to its backup',
+  lead:'Pick the device on the site\'s primary path that fails. The trace names the primary and the backup that takes over, gives the site\'s status at each step and checks the backup\'s staged capacity. Then let the backup fail too, or raise demand, to see what is left unprotected and why.',
+  body:()=>traceBody(), acts:()=>traceActs(), run: async()=>{await showTrace();}},
  {key:'stages', act:'Act 3 · Backups', tab:'Backups', title:'How backups keep the network running', stages:true,
   lead:()=>`${fmt(S.pairs)} router pairs and ${fmt(dualHomed)} second uplinks already cover most single failures. Gaps remain: ${fmt(unpaired.length)} routers with no partner, ${fmt(singleHomed.length)} devices with one uplink and ${fmt(hotPairs.length)} pairs too busy to cover each other. Next adds each kind of backup in turn, then the three planned fixes, and counts the devices one failure can still cut off.`,
   body:()=>`<div class="figs" id="stFigs"></div>
@@ -6717,6 +7035,9 @@ const SCENES = [
   <p id="stText" class="parttext"></p>
   <p class="note">Google's sample has no backup data and links almost every device to every tier (${S.googleArticulation} single points of failure across ${fmt(S.googleLinks)} links). For this demo each device keeps up to two uplinks to the tier above in its region, ${fmt(S.stagedFromGoogle)} of ${fmt(S.stagedUplinks)} taken from Google's links, routers are paired within their region, and the planned fixes exist only in the twin.</p>`,
   run: async()=>{ await api.camera.flyToAll(); await showStage(stage); }},
+ {key:'fixes', act:'Act 3 · Backups', tab:'Compare fixes', title:'Compare the fixes one at a time',
+  lead:'Each planned fix is tried on its own against the same network, the same failure and the same demand. The columns show what each fix buys by itself, not a running total.',
+  body:()=>fixesBody(), acts:()=>fixesActs(), run: async()=>{await showFixes();}},
  {act:'Close', tab:'Day to day', title:'From a demo to daily operations',
   lead:'The same graph runs in Kineviz for the operations team. A Grovebook dashboard tracks backup coverage, and the Kineviz Agent answers questions like "what goes dark if this router fails?" in plain language.',
   body:()=>`<div class="figs">${fig(fmt(atRisk.size),'devices one failure can cut off today','red')}${fig(fmt(planPartners.length+planSpare.length+planUplinks.length),'backups to add','teal')}${fig(fmt(hotPairs.length),'pairs short of headroom','yel')}</div>
@@ -6731,8 +7052,10 @@ const SCENES = [
    In the outage scene, with no pointer on the tower, the same spotlight rests on the switched-off router(s)
    and keeps lit only what the failure touches: the partner, the devices that went dark and those on a backup. */
 const PINK = '#ff6b9a';
-const CALLOUT = {ringStyle:'breathe', ring:20, color:PINK, lineWidth:1.2, elbow:30, angle:45, background:'transparent',
-  fontFamily:'"Red Hat Text", system-ui, sans-serif', fontSize:12, textColor:'#ffd3e2', subColor:'rgba(199,208,240,0.92)', max:6};
+const SMALLCALL = typeof innerWidth === 'number' && innerWidth < 600;
+/* phones keep only the ring on the canvas; the callout's words move to a chip below the graph, where they always fit */
+const CALLOUT = {ringStyle:'breathe', ring:SMALLCALL ? 14 : 20, color:PINK, lineWidth:1.2, elbow:SMALLCALL ? 0 : 30, ...(SMALLCALL ? {run:0} : {}), angle:45, background:'transparent',
+  fontFamily:'"Red Hat Text", system-ui, sans-serif', fontSize:SMALLCALL ? 10 : 12, textColor:'#ffd3e2', subColor:'rgba(199,208,240,0.92)', max:6};
 let curLayers = ['base'], hoverId = null, fxId = null, hoverEdges = [], focusTok = 0, busy = 0, calloutRev = 0, focusTimer = null, calloutOn = false;
 const EC = new Map(), EW = new Map(), ED = new Map();
 async function eColor(id, c){ if(!id) return; EC.set(id, c); await api.style.setEdgeColor(id, c); }
@@ -6746,7 +7069,7 @@ function visibleNeighbors(id){
   return {nodes:[...ns], edges:es};
 }
 function failState(){
-  if (!broken || (SCENES[scene]||{}).key !== 'failover') return null;
+  if (treeRoot || !broken || (SCENES[scene]||{}).key !== 'failover') return null;
   const set = brokenSet(), r = reach(set, noBackups ? 'none' : 'full'), pt = partnerOf(broken);
   return {set, r, pt, ptOn: !!pt && !set.has(pt) && !noBackups};
 }
@@ -6785,13 +7108,16 @@ function ensureCallout(){
 }
 async function applyFocus(){
   if (!api || busy) return;
-  const tok = ++focusTok, fs = failState();
+  const tok = ++focusTok, fs = failState(), tc = fs ? null : traceCtx();
   let nodes = [], lit = [], edges = [];
   if (hoverId && N.has(hoverId)){
     const nb = visibleNeighbors(hoverId); nodes = [hoverId]; lit = nb.nodes; edges = nb.edges;
+    if (treeRoot){ lit = []; edges = []; } /* in the tree the callout names the device; the branch view does the fading */
   } else if (fs){
     nodes = [...fs.set];
     lit = [...fs.set, ...(fs.ptOn ? [fs.pt] : []), ...fs.r.dark, ...fs.r.takeover, ...fs.r.rerouted];
+  } else if (tc){
+    nodes = tc.rest; lit = tc.lit;
   }
   try { await setHoverEdges(edges); } catch(e){}
   if (tok !== focusTok) return;
@@ -6802,11 +7128,339 @@ async function applyFocus(){
   } else if (fxId){ try { api.emphasis.stop(fxId); } catch(e){} fxId = null; }
   if (ensureCallout()){
     calloutRev++;
-    try { api.layers.update('twin-focus', {...CALLOUT, nodes, revision:calloutRev, text:t => calloutText(t.id, fs)}); } catch(e){}
+    const words = id => tc ? calloutTrace(id, tc.E) : calloutText(id, fs);
+    try { api.layers.update('twin-focus', {...CALLOUT, nodes, revision:calloutRev, text:t => SMALLCALL ? [] : words(t.id)}); } catch(e){}
+    if (SMALLCALL) syncFocusChip(nodes[0] ? words(nodes[0]) : null);
   }
 }
 function queueFocus(ms = 60){ clearTimeout(focusTimer); focusTimer = setTimeout(() => { applyFocus(); }, ms); }
-function hoverNode(id){ if (id === hoverId) return; hoverId = id; queueFocus(id ? 60 : 160); }
+/* while the pointer rests on a device the tower holds still, so the highlighted device stays under it;
+   once the pointer leaves every device the turn resumes, if the tower was spinning */
+let spinHeld = false, spinResume = null;
+function holdSpin(on){
+  clearTimeout(spinResume);
+  if (on){ if (spinning && !spinHeld){ spinHeld = true; try { api.camera.setAutoRotate(false, 0.0015); } catch(e){} } return; }
+  /* the hold ends when the pointer really moves off the devices (or leaves the tower), not when a device slips a pixel away from a still pointer */
+  if (spinHeld) spinLeftAt = lastPtr ? {...lastPtr} : null;
+}
+let lastPtr = null, spinLeftAt = null;
+function resumeSpin(){ clearTimeout(spinResume); spinResume = setTimeout(() => { if (hoverId || !spinHeld) return; spinHeld = false; spinLeftAt = null; if (spinning) try { api.camera.setAutoRotate(true, 0.0015); } catch(e){} }, 300); }
+{ const gl = document.getElementById('gl');
+  gl.addEventListener('pointermove', e => { lastPtr = {x:e.clientX, y:e.clientY};
+    if (spinHeld && !hoverId){ const o = spinLeftAt; if (!o || Math.hypot(e.clientX - o.x, e.clientY - o.y) > 8) resumeSpin(); } }, {passive:true});
+  gl.addEventListener('pointerleave', () => { lastPtr = null; if (spinHeld && !hoverId) resumeSpin(); }, {passive:true}); }
+function hoverNode(id){ if (id === hoverId) return; hoverId = id; holdSpin(!!id); queueFocus(id ? 60 : 160); }
+
+/* 2D dependency tree (from the 15 Dec 2026 review: after a downstream trace, show the impacted equipment as a flat tree).
+   Clicking a device opens its card; "Show what depends on it" traces up to three tiers below it along the uplinks,
+   hides every device outside that trace and lays the rest out as a top-down tree in one plane, seen face-on.
+   Each traced device is labelled by what the staged sample says would happen if the root were switched off:
+   it goes dark (no other path), or it stays up through the backup partner, its second uplink, or an untouched path above it.
+   Being linked below the root is shown as connectivity, not as dependency, unless the reachability test cuts the device off. */
+const TREE_DEPTH = 3;
+const TS = {
+  dark:{c:'#e8452c', l:'Depends on it: no other path in the staged sample'},
+  takeover:{c:'#6be39a', l:'Linked below it, but its backup partner takes over'},
+  rerouted:{c:'#4fc1c6', l:'Linked below it, but a second uplink keeps it up'},
+  other:{c:'#a9b6ff', l:'Linked below it, still reached by another path'}
+};
+let treeRoot = null, treeInfo = null, treeSpin = false, treeKeyWasOpen = false;
+let treeBranch = null, treeFx = null, treeExtraOn = false;
+const TREE_SIZE = [26, 19, 15, 13];
+const CAP0 = new Map(G.nodes.map(n => [n.id, n.properties.cap || '']));
+let capped = new Set();
+async function setCaps(list){
+  /* captions name the devices in view: the picked device and its first tier on the whole tree, every device in a focused branch */
+  const want = new Set(list), up = [];
+  for (const id of capped) if (!want.has(id)) up.push({id, properties:{cap:CAP0.get(id)}});
+  for (const id of want) if (!capped.has(id)) up.push({id, properties:{cap:id}});
+  capped = want;
+  if (up.length) try { await api.nodes.updateBatch(up); } catch(e){}
+}
+function branchOf(t, id){ let u = id; while (t.parent.has(u) && t.parent.get(u) !== t.order[0]) u = t.parent.get(u); return u; }
+async function setExtra(on){
+  if (!treeInfo) return; treeExtraOn = on;
+  for (const e of treeInfo.extra) await eColor(e, on ? '#8f9ae0' : '#1b2552');
+  if (treeBranch) drawBranch(treeBranch);
+  const b = document.querySelector('[data-tree-extra]'); if (b){ b.setAttribute('aria-pressed', String(on)); b.textContent = on ? `Hide other uplinks (${fmt(treeInfo.extra.length)})` : `Show other uplinks (${fmt(treeInfo.extra.length)})`; }
+}
+async function treeView(branch){
+  /* the whole tree lives on the canvas; a branch opens in a flat, scrollable 2D view drawn on top of it, with every device named */
+  if (!treeInfo) return;
+  const {t, root} = treeInfo; treeBranch = branch;
+  if (treeFx){ try { api.emphasis.stop(treeFx); } catch(e){} treeFx = null; }
+  for (const b of document.querySelectorAll('[data-branch]')) b.setAttribute('aria-pressed', String((b.dataset.branch || null) === branch));
+  const wb = document.getElementById('treebarWhole'); if (wb) wb.hidden = !branch;
+  document.getElementById('treebarText').textContent = branch ? `Branch ${branch} of ${root}` : `2D tree below ${root}`;
+  drawBranch(branch);
+  if (branch) return;
+  await faceOn();
+  try { await api.camera.flyToNodes(t.order, {duration:600}); } catch(e){}
+}
+let bvZoom = 1;
+const BELOW = new Map();
+function belowCount(id){ if (!BELOW.has(id)) BELOW.set(id, traceDown(id).order.length - 1); return BELOW.get(id); }
+/* opening another device's tree from inside a tree keeps a way back to the one before */
+let treeStack = [];
+async function openTreeFrom(id){
+  if (!N.has(id)) return;
+  if (treeRoot && treeRoot !== id) treeStack.push(treeRoot);
+  closeBvMenu();
+  await openTree(id); showCard(id);
+}
+async function treeBack(){ const prev = treeStack.pop(); if (!prev) return; closeBvMenu(); await openTree(prev); showCard(prev); }
+function syncTreeBack(){ const b = document.getElementById('bvBack'); if (!b) return; const prev = treeStack[treeStack.length-1]; b.hidden = !prev; if (prev) b.textContent = `◂ Back to ${prev}`; }
+/* context menu on a device in the 2D view: right-click, long-press, the Menu key or Shift+F10 */
+function openBvMenu(id, x, y){
+  const m = document.getElementById('bvMenu'), v = document.getElementById('branchview'), nb = belowCount(id);
+  m.innerHTML = `<div class="bvmhead">${esc(id)} · ${esc(ONE[N.get(id).type]||N.get(id).type)}</div>`
+    + (nb ? `<button type="button" role="menuitem" data-mact="tree">Show what depends on it (${nb} below)</button>` : `<div class="bvmnone">Nothing below it in the staged sample</div>`)
+    + `<button type="button" role="menuitem" data-mact="card">Open its record</button>`;
+  m.hidden = false;
+  const vr = v.getBoundingClientRect(), mw = m.offsetWidth, mh = m.offsetHeight;
+  m.style.left = Math.max(4, Math.min(x - vr.left, vr.width - mw - 4)) + 'px';
+  m.style.top = Math.max(4, Math.min(y - vr.top, vr.height - mh - 4)) + 'px';
+  for (const b of m.querySelectorAll('[data-mact]')) b.onclick = () => { closeBvMenu(); if (b.dataset.mact === 'tree') run(() => openTreeFrom(id)); else { showCard(id); markBv(id); } };
+  const first = m.querySelector('button'); if (first) first.focus();
+  m.dataset.for = id;
+}
+function closeBvMenu(){ const m = document.getElementById('bvMenu'); if (m && !m.hidden){ const f = m.dataset.for; m.hidden = true; const g = f && document.querySelector(`#bvBody [data-bv="${CSS.escape(f)}"]`); if (g && m.contains(document.activeElement)) g.focus(); } }
+function markBv(id){ const body = document.getElementById('bvBody'); for (const x of body.querySelectorAll('.bvn')) x.classList.toggle('on', x.dataset.bv === id); }
+function glyphOf(type){ try { const g = G.iconFont.glyphMap[ICONS[type]]; return g ? String.fromCodePoint(g) : ''; } catch(e){ return ''; } }
+/* 2D <-> 3D: the same traced tree, either as the flat 2D view or lit up on the 3D tower; the selected device carries over */
+let tree3D = false;
+async function treeTo3D(){
+  if (!treeInfo) return;
+  const {t, st, root} = treeInfo, inTree = new Set(t.order);
+  tree3D = true; closeBvMenu(); closeBranchView();
+  try { api.nodes.showAll(); } catch(e){}
+  await placeNodes(); tilt();
+  await paint(id => id === root ? C.yel : inTree.has(id) ? TS[st.of(id)].c : C.dim, (id,q) => id === root ? SIZE[q.tier]*2 : inTree.has(id) ? SIZE[q.tier]*1.5 : SIZE[q.tier]*0.7);
+  if (treeFx){ try { api.emphasis.stop(treeFx); } catch(e){} treeFx = null; }
+  try { treeFx = api.emphasis.focusContext(t.order, {contextOpacity:0.12, contextEdgeOpacity:0.04, focusScale:1, duration:300}); } catch(e){}
+  sync3DBar();
+  const sel = selected && inTree.has(selected) ? selected : null;
+  /* phones frame the whole traced tree and skip the callout, which would sit under the bar at the top; the record card names the selection */
+  const small = innerWidth < 600;
+  await sleep(200); /* let the canvas take its new size under the bar before framing */
+  if (sel && !small) hoverNode(sel);
+  try { await api.camera.flyToNodes(sel && !small ? [sel, ...t.kids.get(sel)] : t.order, {duration:700}); } catch(e){}
+  /* a little extra room around the framed devices, so none sits under the credit or the edges */
+  try { await sleep(750); const v = api.camera.getViewState(); if (v && v.position) api.camera.setViewState({...v, position:[v.position[0], v.position[1], v.position[2]*1.15]}); } catch(e){}
+}
+async function treeTo2D(){
+  if (!treeInfo) return;
+  tree3D = false; hoverNode(null);
+  if (treeFx){ try { api.emphasis.stop(treeFx); } catch(e){} treeFx = null; }
+  sync3DBar();
+  drawBranch(treeBranch);
+  if (selected && treeInfo.t.depth.has(selected)) revealBv(selected);
+}
+function sync3DBar(){
+  const b = document.getElementById('treebar3D'); if (b) b.textContent = tree3D ? 'Back to the 2D tree' : 'See it on the 3D tower';
+  const s = document.getElementById('stage'); if (s) s.classList.toggle('tree3d', tree3D);
+  document.getElementById('treebarText').textContent = treeInfo ? (tree3D ? `Tree below ${treeInfo.root}, on the tower` : `2D tree below ${treeInfo.root}`) : '';
+}
+function revealBv(id){
+  const body = document.getElementById('bvBody'), g = body && body.querySelector(`[data-bv="${CSS.escape(id)}"]`); if (!g) return;
+  markBv(id);
+  const r = g.getBoundingClientRect(), br = body.getBoundingClientRect();
+  if (r.top < br.top + 8 || r.bottom > br.bottom - 8) body.scrollTop += r.top - br.top - br.height/3;
+  if (r.left < br.left + 8 || r.right > br.right - 8) body.scrollLeft += r.left - br.left - 40;
+}
+/* arrow keys walk the 2D tree: up and down through the brothers, left to the parent, right to the first child */
+function bvMove(id, key){
+  const {t, root} = treeInfo, body = document.getElementById('bvBody');
+  const shown = id => !!body.querySelector(`[data-bv="${CSS.escape(id)}"]`);
+  let next = null;
+  if (key === 'ArrowLeft') next = t.parent.get(id);
+  else if (key === 'ArrowRight') next = (t.kids.get(id) || []).find(shown);
+  else { const p = t.parent.get(id), sib = p ? t.kids.get(p).filter(shown) : [id], i = sib.indexOf(id);
+    next = sib[i + (key === 'ArrowDown' ? 1 : -1)]; }
+  if (!next || !shown(next)) return;
+  const g = body.querySelector(`[data-bv="${CSS.escape(next)}"]`); g.focus(); revealBv(next);
+}
+function closeBranchView(){ const v = document.getElementById('branchview'); if (v) v.hidden = true; }
+function drawBranch(branch){
+  /* branch === null draws the whole tree, the picked device in the first column; a branch draws only that first-tier subtree */
+  const {t, st, root} = treeInfo, svgNS = 'http://www.w3.org/2000/svg', whole = !branch, head = branch || root;
+  const sub = whole ? t.order.slice() : t.order.filter(id => id !== root && branchOf(t, id) === branch), inSub = new Set(sub);
+  /* right-growing layout: one column per tier, one row per leaf */
+  const rows = new Map(); let r = 0;
+  const place = u => { const k = t.kids.get(u).filter(c => inSub.has(c)); if (!k.length){ rows.set(u, r++); return rows.get(u); } const ys = k.map(place); rows.set(u, ys[0]); return rows.get(u); };
+  place(head); /* each parent sits level with its first child, so the tree reads top-down as you scroll and the picked device starts in view */
+  /* phones get a compact layout: narrower columns, the "below" button under the label instead of beside it */
+  const narrowBv = (document.getElementById('bvBody').clientWidth || document.getElementById('stage').clientWidth || innerWidth) < 520;
+  const COL = narrowBv ? 178 : 300, ROW = narrowBv ? 58 : 40, PADX = whole ? 24 : 120, PADY = 26, d0 = t.depth.get(head);
+  const X = id => PADX + (t.depth.get(id) - d0) * COL, Y = id => PADY + rows.get(id) * ROW;
+  const maxD = Math.max(...sub.map(id => t.depth.get(id))) - d0;
+  const W = PADX + maxD * COL + (narrowBv ? 150 : 250), H = PADY*2 + Math.max(1, r) * ROW;
+  const c = {dark:0, takeover:0, rerouted:0, other:0}; for (const id of sub) if (id !== root) c[st.of(id)]++;
+  const colOf = id => id === root ? C.yel : TS[st.of(id)].c;
+  let s = `<svg xmlns="${svgNS}" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${whole ? 'Dependency tree' : 'Branch ' + esc(branch)} below ${esc(root)}">`;
+  /* whole tree: a faint band behind each first-tier branch, so the eye can follow one branch down the scroll */
+  if (whole) t.kids.get(root).forEach((b, i) => { const rs = sub.filter(id => id !== root && branchOf(t, id) === b).map(id => rows.get(id)); const y0 = PADY + Math.min(...rs)*ROW - ROW/2, y1 = PADY + Math.max(...rs)*ROW + ROW/2;
+    s += `<rect x="${PADX + COL - 40}" y="${y0}" width="${W - PADX - COL + 40}" height="${y1-y0}" rx="8" fill="${i%2 ? 'rgba(255,255,255,.035)' : 'rgba(159,176,255,.07)'}" data-band="${esc(b)}"/>`; });
+  /* the picked device sits at the left edge, linked to the branch head */
+  if (!whole) s += `<path d="M18 ${Y(branch)}H${X(branch)}" stroke="${TS[st.of(branch)].c}" stroke-width="2" fill="none" stroke-dasharray="2 4"/>`;
+  if (!whole) s += `<circle cx="20" cy="${Y(branch)}" r="12" fill="${C.yel}" stroke="#0b1433" stroke-width="2"/><text x="20" y="${Y(branch)+1}" class="bvic" aria-hidden="true">${glyphOf(N.get(root).type)}</text><text x="8" y="${Y(branch)-20}" class="bvsub">${esc(root)}</text>`;
+  if (treeExtraOn) for (const e of treeInfo.extra){ const g = G.edges.find(x => x.id === e); if (!g || !inSub.has(g.source) || !inSub.has(g.target)) continue;
+    const x0 = X(g.target) + (narrowBv ? 122 : 196), mx = (x0 + X(g.source))/2; s += `<path d="M${x0} ${Y(g.target)}C${mx} ${Y(g.target)} ${mx} ${Y(g.source)} ${X(g.source)-14} ${Y(g.source)}" stroke="#8f9ae0" stroke-width="1.2" stroke-dasharray="4 4" fill="none" opacity=".7"/>`; }
+  for (const id of sub){ if (id === head) continue; const p = t.parent.get(id), x0 = X(p) + (narrowBv ? 122 : 196), mx = (x0+X(id))/2;
+    s += `<path d="M${x0} ${Y(p)}C${mx} ${Y(p)} ${mx} ${Y(id)} ${X(id)-14} ${Y(id)}" stroke="${TS[st.of(id)].c}" stroke-width="2" fill="none" opacity=".85"/>`; }
+  /* each node is a disc in its state colour carrying the device's icon from the tower key (GLNetIcons) */
+  for (const id of sub){ const q = N.get(id), col = colOf(id), R = id === head ? 14 : 12;
+    s += `<g class="bvn" data-bv="${esc(id)}" tabindex="0"><title>${esc(id)}, ${esc(ONE[q.type]||q.type)}</title><circle cx="${X(id)}" cy="${Y(id)}" r="${R}" fill="${col}" stroke="#0b1433" stroke-width="2"/>`
+      + `<text x="${X(id)}" y="${Y(id)+1}" class="bvic" aria-hidden="true">${glyphOf(q.type)}</text>`
+      + `<text x="${X(id)+R+6}" y="${Y(id)-5}" class="bvid">${esc(id)}</text><text x="${X(id)+R+6}" y="${Y(id)+10}" class="bvsub">${esc(ONE[q.type]||q.type)}</text></g>`;
+    /* a visible button next to every device: how many devices its own trace reaches below it, opening that tree; or a plain note when none */
+    const nb = belowCount(id), bx = narrowBv ? X(id) + R + 4 : X(id) + R + 112, by = narrowBv ? Y(id) + 19 : Y(id) - 11;
+    s += id === root && whole ? '' : nb
+      ? `<g class="bvdep" data-dep="${esc(id)}" role="button" tabindex="0" aria-label="Show what depends on ${esc(id)}: ${nb} device${nb===1?'':'s'} below it"><title>Show what depends on ${esc(id)}</title><rect x="${bx}" y="${by}" width="66" height="22" rx="11"/><text x="${bx+33}" y="${by+11}">${nb} below ▸</text></g>`
+      : `<g class="bvnone" aria-label="Nothing below ${esc(id)} in the staged sample"><text x="${bx+4}" y="${by+11}">nothing below</text></g>`; }
+  s += '</svg>';
+  const v = document.getElementById('branchview');
+  document.getElementById('bvTitle').textContent = whole ? `Below ${root} · ${ONE[N.get(root).type]||N.get(root).type} · ${fmt(sub.length-1)} devices` : `${branch} · ${ONE[N.get(branch).type]||N.get(branch).type} · ${fmt(sub.length)} devices`;
+  document.getElementById('bvKicker').textContent = whole ? 'Dependency tree in 2D' : `Branch of ${root} in 2D`;
+  document.getElementById('bvClose').hidden = whole;
+  const jump = document.getElementById('bvJump');
+  jump.innerHTML = '<option value="">Jump to a branch…</option>' + treeInfo.branches.map(b => `<option value="${esc(b.id)}">${esc(b.id)} · ${esc(ONE[N.get(b.id).type]||N.get(b.id).type)} (${b.n})</option>`).join('');
+  jump.hidden = !whole || treeInfo.branches.length < 2;
+  document.getElementById('bvCounts').innerHTML = Object.keys(TS).filter(k => c[k]).map(k => `<span><i style="background:${TS[k].c}"></i>${esc(TS[k].l)} <b>${c[k]}</b></span>`).join('');
+  const body = document.getElementById('bvBody'); body.innerHTML = s; v.hidden = false;
+  /* the whole tree opens at reading size and scrolls; a branch fits its width when it can */
+  bvZoom = body.clientWidth < 520 ? 0.85 : whole ? 1 : Math.min(1, Math.max(0.55, (body.clientWidth - 8) / W)); applyBvZoom();
+  body.scrollTop = 0; body.scrollLeft = 0;
+  syncTreeBack();
+  for (const d of body.querySelectorAll('[data-dep]')){ const go = () => run(() => openTreeFrom(d.dataset.dep)); d.onclick = e => { e.stopPropagation(); go(); }; d.onkeydown = e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } }; }
+  for (const g of body.querySelectorAll('[data-bv]')){
+    g.oncontextmenu = e => { e.preventDefault(); openBvMenu(g.dataset.bv, e.clientX, e.clientY); };
+    g.addEventListener('keydown', e => { if (e.key.startsWith('Arrow')){ e.preventDefault(); e.stopPropagation(); bvMove(g.dataset.bv, e.key); return; } if (e.key === 'ContextMenu' || (e.key === 'F10' && e.shiftKey)){ e.preventDefault(); const r = g.getBoundingClientRect(); openBvMenu(g.dataset.bv, r.left + 20, r.bottom); } });
+  }
+  for (const g of body.querySelectorAll('[data-bv]')){ const go = () => { showCard(g.dataset.bv); for (const x of body.querySelectorAll('.bvn')) x.classList.toggle('on', x === g); }; g.onclick = go; g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(); } }; }
+}
+function applyBvZoom(){ const svg = document.querySelector('#bvBody svg'); if (!svg) return; const W = +svg.getAttribute('viewBox').split(' ')[2], H = +svg.getAttribute('viewBox').split(' ')[3]; svg.style.width = (W*bvZoom)+'px'; svg.style.height = (H*bvZoom)+'px'; const z = document.getElementById('bvZoomVal'); if (z) z.textContent = Math.round(bvZoom*100)+'%'; }
+async function stepBranch(dir){
+  if (!treeInfo || !treeInfo.branches.length) return;
+  const L = treeInfo.branches.map(b => b.id), i = treeBranch ? L.indexOf(treeBranch) : -1;
+  const j = i + dir; await treeView(j < 0 || j >= L.length ? null : L[j]);
+}
+/* look at the tree's plane straight on; the tower's slow spin leaves a turn on the camera that would show the tree edge-on */
+async function faceOn(){
+  try { api.camera.setAutoRotate(false); } catch(e){}
+  await sleep(60);
+  try { api.camera.resetRotation(); } catch(e){}
+  try { const v = api.camera.getViewState(); api.camera.setViewState({...v, rotation:{x:0, y:0, z:0}}); } catch(e){}
+}
+async function settle(){ try { await Promise.race([api.layout.whenSettled(), sleep(1500)]); } catch(e){} await sleep(250); }
+function traceDown(root){
+  const depth = new Map([[root,0]]), parent = new Map(), kids = new Map([[root,[]]]), order = [root];
+  for (let i = 0; i < order.length; i++){ const u = order[i], d = depth.get(u); if (d >= TREE_DEPTH) continue;
+    for (const c of down.get(u)) if (!depth.has(c)){ depth.set(c, d+1); parent.set(c, u); kids.set(c, []); kids.get(u).push(c); order.push(c); } }
+  return {depth, parent, kids, order};
+}
+function treeStatus(root){
+  const r = reach(new Set([root]), 'full'), none = reach(new Set([root]), 'none').dark;
+  return {r, none, of: id => r.dark.has(id) ? 'dark' : r.takeover.has(id) ? 'takeover' : r.rerouted.has(id) ? 'rerouted' : 'other'};
+}
+function treeLayout(t, st){
+  const rank = {dark:0, takeover:1, rerouted:2, other:3};
+  for (const [, k] of t.kids) k.sort((a,b) => (rank[st.of(a)]-rank[st.of(b)]) || a.localeCompare(b));
+  /* the tree grows to the right: the picked device on the left, each tier one column further right.
+     A parent with many leaf children stacks them in a short block of columns beside it, so wide fan-outs stay readable */
+  const ROWS = 3, pos = new Map(), col = new Map(); let slot = 0;
+  const place = u => { const k = t.kids.get(u);
+    if (!k.length){ pos.set(u, slot++); col.set(u, 0); return pos.get(u); }
+    if (k.length > ROWS && k.every(c => !t.kids.get(c).length)){
+      const y0 = slot; k.forEach((c,i) => { pos.set(c, y0 + i%ROWS); col.set(c, Math.floor(i/ROWS)); }); slot += ROWS;
+      pos.set(u, y0 + (ROWS-1)/2); return pos.get(u); }
+    const ys = k.map(place); pos.set(u, (ys[0]+ys[ys.length-1])/2); return pos.get(u); };
+  place(t.order[0]);
+  let aspect = 1.4; try { const r = document.getElementById('gl').getBoundingClientRect(); if (r.width && r.height) aspect = Math.max(0.8, Math.min(2.2, r.width/r.height)); } catch(e){}
+  const maxD = Math.max(...t.order.map(id => t.depth.get(id))) || 1, cols = Math.max(...[...col.values()]) + 1;
+  const S = 5, D = Math.max(24, slot*S*aspect/(maxD + (cols-1)*0.45)), C2 = Math.min(12, D*0.45), mid = (slot-1)/2;
+  return t.order.map(id => ({id, x:t.depth.get(id)*D + (col.get(id)||0)*C2 - D*maxD/2, y:-(pos.get(id)-mid)*S, z:0}));
+}
+function treeBoxHtml(){
+  const {root, t, st, counts, extraLinks} = treeInfo, p = N.get(root), n = t.order.length-1;
+  const byT = {}; for (const id of t.order.slice(1)) if (st.of(id) === 'dark'){ const k = N.get(id).type; byT[k] = (byT[k]||0)+1; }
+  const lost = Object.entries(byT).sort((a,b)=>b[1]-a[1]);
+  const deepest = Math.max(...t.order.map(id => t.depth.get(id)));
+  return `<div class="tbhead"><span class="kicker">2D dependency tree</span><button class="btn ghost" type="button" data-tree-exit>Back to the tower</button></div>
+  <h3 class="tbtitle">What hangs below ${esc(root)}, ${esc(ONE[p.type]||p.type)}</h3>
+  ${n ? `<div class="figs">${fig(fmt(counts.dark),'depend on it','red')}${fig(fmt(n-counts.dark),'linked below, with another path','teal')}${fig(fmt(st.none.size),'would depend on it with no backups','yel')}</div>
+  <ul class="tleg">${Object.entries(TS).map(([k,v]) => `<li><i style="background:${v.c}"></i>${esc(v.l)} <b>${fmt(counts[k])}</b></li>`).join('')}</ul>
+  ${treeInfo.branches.length > 1 ? `<h3>Branches</h3><p class="note">The tree opens as a 2D view over the tower, every device named; scroll and zoom to move around, or pick a branch to see it alone. Each device's <b>N below ▸</b> button opens its own tree (right-click, long-press or the Menu key also offer it). Arrow keys walk the tree; <b>See it on the 3D tower</b> shows the same devices lit up on the tower, and the device you selected carries over between the two views. <kbd>[</kbd> <kbd>]</kbd> step through them, <kbd>0</kbd> shows the whole tree.</p><div class="tbranches"><button type="button" class="tbr" data-branch="" aria-pressed="${!treeBranch}"><span>Whole tree</span><b>${fmt(n)}</b></button>${treeInfo.branches.map(b => `<button type="button" class="tbr" data-branch="${esc(b.id)}" aria-pressed="${treeBranch===b.id}"><span>${esc(b.id)} · ${esc(ONE[N.get(b.id).type]||N.get(b.id).type)}</span><span class="tdots">${Object.keys(TS).filter(k => b.c[k]).map(k => `<i style="background:${TS[k].c}"></i>${b.c[k]}`).join(' ')}</span><b>${fmt(b.n)}</b></button>`).join('')}</div>` : ''}
+  ${extraLinks ? `<div class="btns"><button class="btn ghost" type="button" data-tree-extra aria-pressed="${treeExtraOn}">${treeExtraOn ? 'Hide' : 'Show'} other uplinks (${fmt(extraLinks)})</button></div>` : ''}
+  ${lost.length ? `<h3>Cut off if it is switched off</h3><table>${lost.map(([k,c])=>`<tr><td>${esc(TYPEN[k]||k)}</td><td class="n">${c}</td></tr>`).join('')}</table>` : `<p>Nothing below it goes dark in the staged sample: every device here keeps another path to the core.</p>`}
+  <p class="note">Traced ${deepest} of up to ${TREE_DEPTH} tiers down its uplinks, main and backup. Each device sits beside the first parent the trace reached it from, one column per tier to the right${extraLinks ? `; its ${fmt(extraLinks)} other uplinks inside the tree are drawn dashed with the toggle above` : ''}. Devices outside the trace are hidden. Click a device for its record.</p>`
+  : `<p>No device in the staged sample has an uplink to ${esc(root)}, so nothing depends on it here.${tierOf(root)===3 ? ' It sits on the bottom tier, at the end of the line.' : ''}</p>`}
+  <p class="note"><b>Sample data.</b> Built on Google's public Spanner network twin sample, with uplinks, backup pairs and second uplinks staged for this demo. "Depends on it" means the reachability test in this twin cuts the device off from the core; it is not a statement about any real network.</p>`;
+}
+function bindTree(){
+  for (const b of document.querySelectorAll('[data-tree-exit]')) b.onclick = () => run(() => exitTree());
+  for (const b of document.querySelectorAll('[data-branch]')) b.onclick = () => run(async () => { if (tree3D){ tree3D = false; hoverNode(null); if (treeFx){ try { api.emphasis.stop(treeFx); } catch(e){} treeFx = null; } sync3DBar(); } await treeView(b.dataset.branch || null); });
+  for (const b of document.querySelectorAll('[data-tree-extra]')) b.onclick = () => run(() => setExtra(!treeExtraOn));
+}
+async function openTree(root){
+  if (!api || !N.has(root)) return;
+  if (keyCat) clearKeyPick();
+  const t = traceDown(root), st = treeStatus(root);
+  const counts = {dark:0, takeover:0, rerouted:0, other:0}; for (const id of t.order.slice(1)) counts[st.of(id)]++;
+  const inTree = new Set(t.order);
+  const treeEdges = new Set([...t.parent].map(([c,p]) => upEdge.get(c+'>'+p)));
+  const extra = G.edges.filter(e => e.relationship === 'UPLINK' && inTree.has(e.source) && inTree.has(e.target) && !treeEdges.has(e.id)).map(e => e.id);
+  const branches = t.kids.get(root).map(b => { const sub = t.order.filter(id => id !== root && branchOf(t, id) === b), c = {dark:0, takeover:0, rerouted:0, other:0}; for (const id of sub) c[st.of(id)]++; return {id:b, n:sub.length, c}; });
+  treeInfo = {root, t, st, counts, extraLinks:extra.length, extra, branches};
+  treeBranch = null;
+  /* the 2D view is drawn at once; the canvas behind it is re-laid out afterwards, which takes a moment */
+  if (!treeRoot) treeSpin = spinning;
+  treeRoot = root; tree3D = false; document.getElementById('stage').classList.add('treemode');
+  try { drawBranch(null); sync3DBar(); } catch(e){}
+  /* the stage grows on phones once the tree is open; draw again at the final size */
+  requestAnimationFrame(() => requestAnimationFrame(() => { try { if (treeRoot === root && !tree3D) drawBranch(treeBranch); } catch(e){} }));
+  if (!treeRoot) treeSpin = spinning;
+  treeRoot = root;
+  hoverId = null; /* the whole tree stays lit; hovering a device in it still spotlights that device */
+  try { api.animations.stopAll(); } catch(e){}
+  setSpin(false); stopSpot();
+  try { api.emphasis.restore(); } catch(e){}
+  try { await api.selection.clear(); } catch(e){}
+  try { api.nodes.showAll(); } catch(e){}
+  const hide = ids.filter(id => !inTree.has(id)); if (hide.length) api.nodes.hide(hide);
+  layers(['base','nomesh']);
+  await paint((id) => id === root ? C.yel : inTree.has(id) ? TS[st.of(id)].c : C.dim, (id,q) => inTree.has(id) ? TREE_SIZE[Math.min(3, t.depth.get(id))] : SIZE[q.tier]);
+  await eClear();
+  for (const e of treeEdges){ if (!e) continue; const c = G.edges.find(x => x.id === e); await eColor(e, TS[st.of(c.source)].c); await eWidth(e, 3.2); }
+  for (const e of extra){ await eColor(e, treeExtraOn ? '#8f9ae0' : '#1b2552'); }
+  if (extra.length) await eDash(extra, true);
+  const tp = treeLayout(t, st);
+  for (let i = 0; i < 20; i++){ try { api.layout.setPositions(tp); await api.layout.shift({x:0.0001, y:0, z:0}); const q = api.layout.getPosition(root); if (q && Math.abs(q.z) < 0.5) break; } catch(e){} await sleep(120); }
+  await faceOn();
+  await settle();
+  if (keyEl.open){ keyEl.open = false; treeKeyWasOpen = true; }
+  setLegend(Object.values(TS).map(v => [v.c, v.l]).concat([[C.yel, 'the device you picked']]));
+  const box = document.getElementById('treebox'); box.innerHTML = treeBoxHtml(); box.hidden = false; bindTree();
+  const bar = document.getElementById('treebar'); document.getElementById('treebarText').textContent = `2D tree below ${root}`; bar.hidden = false;
+  document.getElementById('stage').classList.add('treemode');
+  await treeView(null);
+  revealStep(box);
+}
+async function exitTree(rerun = true){
+  if (!treeRoot) return;
+  if (treeFx){ try { api.emphasis.stop(treeFx); } catch(e){} treeFx = null; }
+  closeBranchView(); closeBvMenu(); treeStack = []; tree3D = false; { const s = document.getElementById('stage'); s && s.classList.remove('tree3d'); }
+  treeRoot = null; treeInfo = null; treeBranch = null;
+  { const wb = document.getElementById('treebarWhole'); if (wb) wb.hidden = true; }
+  document.getElementById('treebox').hidden = true; document.getElementById('treebar').hidden = true;
+  document.getElementById('stage').classList.remove('treemode');
+  try { api.nodes.showAll(); } catch(e){}
+  await placeNodes(); tilt(); await settle();
+  if (treeKeyWasOpen){ keyEl.open = true; treeKeyWasOpen = false; }
+  spinPref = treeSpin;
+  await reset();
+  if (rerun) await SCENES[scene].run();
+}
 
 let both = false, noBackups = false;
 const brokenSet = () => new Set(both && partnerOf(broken) ? [broken, partnerOf(broken)] : [broken]);
@@ -6861,6 +7515,204 @@ async function planShow(k){
   setLegend([[C.org,'step 1: add a partner'],[C.yel,'step 2: add a second uplink'],[C.red,'step 3: add headroom'],[mix(C.yel,C.bg,0.5),'protected by the plan']]);
   api.camera.flyToAll({duration:800});
 }
+/* ---- Scenes "Trace a site" and "Compare fixes": panels and tower, drawn from the trace model above ---- */
+const STC = {backup:C.grn, unknown:C.yel, over:C.org, dark:mix(C.red,C.bg,0.25), off:C.red};
+const HOPC = {ok:C.grn, unknown:C.yel, over:C.org};
+const KINDN = {main:'main uplink', second:'second uplink', takeover:'backup partner', standin:'planned stand-in', newUplink:'planned uplink'};
+const TIERS1 = ['core', 'aggregation', 'access', 'site'];
+let trSite = exampleSite, trFail = null, trBackupFails = false, trDemand = 1, trPick = null, curTrace = null;
+let fxPreset = 'busy', fxDemand = 1, fxShow = 'today', curFix = null;
+const syn = (t = 'staged') => `<span class="syn" title="Staged or synthetic value for the demo, not operator data">${t}</span>`;
+const stChip = s => `<span class="stt ${s}">${esc(STATUS[s].short)}</span>`;
+const stCls = s => ({primary:'', backup:'grn', unknown:'yel', over:'org', dark:'red', off:'red'})[s];
+const roleOf = id => ONE[N.get(id).type] || N.get(id).type;
+const demandName = f => (DEMANDS.find(d => d.f === f) || {name:`x${f}`}).name;
+const hopNode = h => isStandin(h.to) ? h.for : h.to;
+function computeTrace(){
+  const path = primaryPath(trSite);
+  if (!trFail || trFail === trSite || !path.includes(trFail)) trFail = path[2] || path[1] || null;
+  curTrace = traceSite(trSite, trFail, {backupFails: trBackupFails, demand: trDemand});
+  if (trPick == null || trPick >= curTrace.stages.length) trPick = curTrace.stages.length - 1;
+  return curTrace;
+}
+const traceStage = () => (curTrace || computeTrace()).stages[trPick];
+const stageEval = s => s.E || curTrace.stages[1].E;
+function routeText(site, r){
+  if (!r) return 'no path left to the core';
+  return esc(site) + r.hops.map(h => ` → ${esc(nameOf(h.to))}${h.kind === 'main' ? '' : ` (${KINDN[h.kind]}${h.for ? ` for ${esc(h.for)}` : ''})`}`).join('');
+}
+function stageText(t, s){
+  if (s.key === 'normal') return `Traffic runs on the primary path.<br><span class="note">Path: ${routeText(t.site, s.route)}</span>`;
+  if (!s.E) return esc(s.note || '');
+  const out = [], bk = s.route ? s.route.hops.find(h => h.kind !== 'main') : null;
+  out.push(`Off: ${[...s.E.sc.broken].map(esc).join(' and ')}.`);
+  if (bk) out.push(`Backup: <b>${esc(nameOf(bk.to))}</b>, ${bk.for ? `the ${KINDN[bk.kind]} of ${esc(bk.for)}` : `the ${KINDN[bk.kind]} of ${esc(bk.from)}`}.`);
+  const w = whyOf(t.site, s.E);
+  if (w) out.push(w.code === 'unknown' ? 'The twin has no demand or capacity data for that link, so it cannot say whether it holds.' : esc(w.text));
+  return out.join(' ') + `<br><span class="note">Path: ${routeText(t.site, s.route)}</span>`;
+}
+function capRow(h){
+  const who = `<b>${esc(nameOf(h.to))}</b> <span class="note">${KINDN[h.kind]}${h.for ? ` for ${esc(h.for)}` : ` of ${esc(h.from)}`}</span> ${stChip(h.state === 'ok' ? 'backup' : h.state)}`;
+  if (h.res == null) return `<div class="capr">${who}<div class="capbar" role="img" aria-label="Capacity unknown"><i class="u" style="left:0;width:100%"></i></div>
+    <p class="note">Baseline: no data. Shifted demand: unknown. Capacity: no data. The twin has no load or capacity for ${esc(roleOf(h.to))}s, so this backup is flagged as unknown, not as safe.</p></div>`;
+  const max = Math.max(150, h.res + 5), W = v => `${(100 * Math.max(0, v) / max).toFixed(2)}%`;
+  const over = h.res > h.cap;
+  const bar = `<i class="b" style="left:0;width:${W(h.base)}"></i>`
+    + (h.moved ? `<i class="m" style="left:${W(h.base)};width:${W(h.moved)}"></i>` : '')
+    + (over ? `<i class="x" style="left:${W(h.cap)};width:${W(h.res - h.cap)}"></i>` : '')
+    + (h.partial ? `<i class="u" style="left:${W(h.res)};width:${W(Math.min(30, max - h.res))}"></i>` : '')
+    + `<i class="cap" style="left:${W(h.cap)}"></i>`;
+  const label = `Baseline ${pct(h.base)}, shifted in ${pct(h.moved)}, resulting ${pct(h.res)}, capacity ${pct(h.cap)}, headroom ${pctS(h.head)}`;
+  const text = h.partial
+    ? `Before this traffic: baseline ${pct(h.base)}${h.moved ? ` + shifted ${pct(h.moved)}` : ''} = ${pct(h.res)} of ${pct(h.cap)} capacity. The traffic moved onto this link is unknown, so the ${pctS(h.head)} headroom is an upper bound.`
+    : `Baseline ${pct(h.base)} + shifted ${pct(h.moved)} = <b>${pct(h.res)}</b> of ${pct(h.cap)} capacity. Headroom = capacity − resulting load = <b>${pctS(h.head)}</b>${over ? ': over capacity, so some traffic would be dropped' : h.head < 10 ? ': almost none left' : ''}.`;
+  return `<div class="capr">${who}<div class="capbar" role="img" aria-label="${esc(label)}">${bar}</div><p class="note">${text}</p></div>`;
+}
+function capBlock(t, s){
+  if (s.key === 'normal') return '<p>Nothing has failed, so no backup carries the site\'s traffic.</p>';
+  if (!s.E || !s.route) return '<p>The site is dark at this step, so no backup carries its traffic.</p>';
+  const hops = s.route.hops.filter(h => h.kind !== 'main' || (h.moved || 0) > 0);
+  if (!hops.length) return '<p>The site\'s path does not change at this step.</p>';
+  return `<div class="capkey"><span><i style="background:#4fc1c6"></i>baseline load</span><span><i style="background:#ff9f6b"></i>shifted from the failed router</span><span><i style="background:#e8452c"></i>over capacity</span><span><i style="background:repeating-linear-gradient(45deg,#f7e463 0 3px,transparent 3px 6px)"></i>unknown</span><span><i style="background:#eef1ff;width:2px"></i>capacity</span></div>`
+    + hops.map(capRow).join('');
+}
+function whyBlock(E){
+  const g = whyGroups(E), c = E.count;
+  return `<div class="figs">${fig(fmt(c.dark),'dark',c.dark?'red':'grn')}${fig(fmt(c.over),'up, over capacity',c.over?'org':'grn')}${fig(fmt(c.unknown),'up, capacity unknown',c.unknown?'yel':'grn')}</div>`
+    + (g.length ? `<div class="why">${g.slice(0,5).map(x => `<div class="${x.status}">${stChip(x.status)} <b>${fmt(x.ids.length)}</b> · ${esc(x.label)}<br><span class="note">${x.ids.slice(0,3).map(esc).join(', ')}${x.ids.length > 3 ? ` and ${fmt(x.ids.length - 3)} more` : ''}</span></div>`).join('')}${g.length > 5 ? `<p class="note">${g.length - 5} smaller groups not shown.</p>` : ''}</div>`
+      : '<p>Nothing is unprotected at this step: every device that is on has a path, and every backup has headroom.</p>');
+}
+const ASSUME = () => `<p class="note">How the model works: failover follows a fixed order: the main uplink, the failed router's partner, then the second uplink. It does not steer around a busy router. Loads ${syn()} exist only for core and aggregation routers and are shares of one router's capacity, which is taken as 100% ${syn('assumed')}. A failed router's whole load moves to its partner. A demand change scales every load alike ${syn('synthetic')}. Access devices and sites have no load or capacity data, so a backup through them is reported as unknown. These are demo values, not operator data.</p>`;
+function traceBody(){
+  const t = computeTrace(), s = traceStage(), p = N.get(t.site), E = stageEval(s);
+  const bk = t.backup, bkHop = s.route ? s.route.hops.find(h => h.kind !== 'main' || (h.moved || 0) > 0) : null;
+  return `<div class="figs">${fig(esc(STATUS[s.status].short),`site at step ${trPick + 1}`,`sm ${stCls(s.status)}`)}${fig(bk ? esc(nameOf(bk.to)) : 'none',`backup for ${esc(t.failAt)}`,`sm ${bk ? 'grn' : 'red'}`)}${fig(bkHop ? pctS(bkHop.head) : '–','backup headroom at this step',`sm ${!bkHop ? '' : bkHop.state === 'over' ? 'org' : bkHop.state === 'unknown' ? 'yel' : 'grn'}`)}</div>
+  <h3>Site</h3><p><b>${esc(t.site)}</b>, a ${esc(roleOf(t.site))} on the ${esc(SEGN[p.segment] || p.segment)} segment in ${esc(String(p.region).replace('REGION_','Region '))}, ${esc(p.dc)} rack ${esc(p.rack)}. <span class="note">From the sample.</span> To trace another site, pick it on the tower, then use Trace selected site.</p>
+  <h3>Primary path: pick the device that fails</h3>
+  <div class="pathrow" role="group" aria-label="Primary path: pick the device that fails"><span class="pnode">${esc(t.site)}<small>site</small></span>${t.path.slice(1).map(id => `<span class="arr" aria-hidden="true">→</span><button class="chip" data-fail="${esc(id)}" aria-pressed="${id === t.failAt}">${esc(id)}<small>${TIERS1[tierOf(id)]}</small></button>`).join('')}</div>
+  <h3>Scenario</h3>
+  <div class="seg" role="group" aria-label="Backup failure"><span class="lbl">Backup</span><button class="chip" id="trBk" aria-pressed="${trBackupFails}">The backup fails too</button></div>
+  <div class="seg" role="group" aria-label="Demand"><span class="lbl">Demand on every router ${syn('synthetic')}</span>${DEMANDS.map(d => `<button class="chip" data-trd="${d.f}" aria-pressed="${d.f === trDemand}">${d.name}</button>`).join('')}</div>
+  <h3>Trace</h3>
+  <ol class="tl">${t.stages.map((x, i) => `<li><button data-trs="${i}" aria-pressed="${i === trPick}"><span class="n">${i + 1}</span><span><b>${esc(x.title)}</b> ${stChip(x.status)}<br>${stageText(t, x)}</span></button></li>`).join('')}</ol>
+  <p class="note">Pick a step to see it on the tower.</p>
+  <h3>Backup capacity at step ${trPick + 1} ${syn()}</h3>${capBlock(t, s)}
+  <h3>Unprotected at step ${trPick + 1}, and why</h3>${whyBlock(E)}
+  ${ASSUME()}`;
+}
+const traceActs = () => `<button class="btn ghost" id="trSel" disabled title="Pick a site on the tower first">Trace selected site</button><button class="btn ghost" id="trCmp" title="Compare the fixes for this failure">Compare fixes</button><button class="btn ghost" id="trEx" title="Back to the example site">Reset</button>`;
+async function paintEval(E, focus, site){
+  await paint((id, p) => { const s = E.st.get(id); return s === 'primary' ? (focus.has(id) ? TIERC[p.tier] : mix(TIERC[p.tier], C.bg, 0.6)) : STC[s]; },
+    (id, p) => SIZE[p.tier] * (id === site ? 2.4 : focus.has(id) ? 1.8 : E.st.get(id) === 'primary' ? 1 : 1.4));
+}
+function legendFor(E){
+  const seen = new Set(E.st.values()), L = [];
+  if (seen.has('off')) L.push([STC.off, 'off']);
+  if (seen.has('dark')) L.push([STC.dark, 'dark']);
+  if (seen.has('over')) L.push([STC.over, 'over capacity']);
+  if (seen.has('unknown')) L.push([STC.unknown, 'capacity unknown']);
+  if (seen.has('backup')) L.push([STC.backup, 'on a backup with headroom']);
+  L.push([mix(TIERC[2], C.bg, 0.6), 'up on its primary path']);
+  return L;
+}
+async function redOff(E){ for (const b of E.sc.broken) for (const c of down.get(b)) { const e = upEdge.get(c + '>' + b); await eColor(e, C.red); await eDash([e], true); } }
+async function drawHop(h){
+  const col = h.kind === 'main' && h.state === 'ok' ? C.ink : HOPC[h.state];
+  if (h.kind === 'takeover') { const pe = pairEdge.get(h.for); if (pe) { await eColor(pe, col); await eWidth(pe, 5); } return; }
+  if (h.kind === 'standin' || h.kind === 'newUplink') return; /* planned links do not exist in the data yet, so there is no line to draw */
+  const e = upEdge.get(h.from + '>' + h.to); if (e) { await eColor(e, col); await eWidth(e, 4); }
+}
+async function showTrace(){
+  const t = computeTrace(), s = traceStage(), E = stageEval(s), route = s.E ? s.route : null;
+  document.getElementById('body').innerHTML = traceBody(); document.getElementById('acts').innerHTML = traceActs(); bindBody();
+  if (!api) return;
+  layers(['base', 'pair']);
+  const focus = new Set([...t.path, ...(route ? route.hops.map(hopNode) : []), ...E.sc.broken]);
+  await paintEval(E, focus, t.site);
+  await eClear();
+  await redOff(E);
+  for (let i = 0; i < t.path.length - 1; i++) { const a = t.path[i], b = t.path[i + 1]; if (E.sc.broken.has(a) || E.sc.broken.has(b)) continue; const e = upEdge.get(a + '>' + b); await eColor(e, C.ink); await eWidth(e, 2.5); }
+  if (route) for (const h of route.hops) await drawHop(h);
+  setLegend(legendFor(E));
+  try { await api.emphasis.highlightNodes([t.site]); } catch(e){}
+  api.camera.flyToNodes([...focus], {duration:800});
+}
+function fixPresetList(){ return fixPresets(curTrace || computeTrace()); }
+function computeFixes(){
+  const ps = fixPresetList(), p = ps.find(x => x.key === fxPreset) || ps[0]; fxPreset = p.key;
+  const rows = FIXES.map(f => ({f, E: evaluate({broken:p.broken, demand:fxDemand, fix:f.key})}));
+  curFix = {p, rows, show: rows.find(r => r.f.key === fxShow) || rows[0]};
+  return curFix;
+}
+function fixVerdict(rows){
+  const b = rows[0].E;
+  return rows.slice(1).map(r => { const E = r.E, bits = [];
+    if (E.count.dark !== b.count.dark) bits.push(`${fmt(Math.abs(b.count.dark - E.count.dark))} ${E.count.dark < b.count.dark ? 'fewer' : 'more'} dark`);
+    if (E.count.over !== b.count.over) bits.push(`over capacity ${fmt(b.count.over)} → ${fmt(E.count.over)}`);
+    if (E.count.unknown !== b.count.unknown) bits.push(`capacity unknown ${fmt(b.count.unknown)} → ${fmt(E.count.unknown)}`);
+    if (b.worstHead == null && E.worstHead != null) bits.push(`${E.carriers.map(c => esc(c.name)).join(', ')} carries the moved load with ${pctS(E.worstHead)} headroom`);
+    else if (b.worstHead != null && E.worstHead != null && Math.round(E.worstHead) !== Math.round(b.worstHead)) bits.push(`worst backup headroom ${pctS(b.worstHead)} → ${pctS(E.worstHead)}`);
+    return `<li><b>${r.f.short}, ${esc(r.f.name)}:</b> ${bits.length ? bits.join('; ') : 'no change for this failure'}.</li>`; }).join('');
+}
+function fixesBody(){
+  const {p, rows} = computeFixes(), base = rows[0].E, ps = fixPresetList(), site = trSite;
+  const delta = (v, b, better) => { const x = Math.round(v) - Math.round(b); if (!x) return '<small>same</small>'; const good = better === 'up' ? x > 0 : better === 'down' ? x < 0 : null; return `<small class="${good == null ? '' : good ? 'good' : 'bad'}">${x > 0 ? '+' : '−'}${fmt(Math.abs(x))}</small>`; };
+  const M = [
+    ['Devices up', E => E.up, 'up', fmt],
+    ['Dark', E => E.count.dark, 'down', fmt],
+    ['Up, over capacity', E => E.count.over, 'down', fmt],
+    ['Up, capacity unknown', E => E.count.unknown, 'down', fmt],
+    ['On a backup with headroom', E => E.count.backup, null, fmt],
+    ['Worst backup headroom', E => E.worstHead, 'up', v => v == null ? 'none' : pctS(v)],
+    [`Site ${esc(site)}`, E => E.st.get(site), 'text', s => esc(STATUS[s].tiny)],
+  ];
+  const cell = (get, better, f, r, i) => { const v = get(r.E), b = get(base); return `<td class="n">${f(v)}${i && better !== 'text' && typeof v === 'number' && typeof b === 'number' ? delta(v, b, better) : ''}</td>`; };
+  return `<p>Pick a failure and a demand level. Every column starts from Today, so Fix B is not Fix A plus B.</p>
+  <div class="seg" role="group" aria-label="Failure"><span class="lbl">Failure</span>${ps.map(x => `<button class="chip" data-fxp="${x.key}" aria-pressed="${x.key === p.key}">${esc(x.name)}</button>`).join('')}</div>
+  <p class="note" style="margin-top:6px">${esc(p.what)}</p>
+  <div class="seg" role="group" aria-label="Demand"><span class="lbl">Demand on every router ${syn('synthetic')}</span>${DEMANDS.map(d => `<button class="chip" data-fxd="${d.f}" aria-pressed="${d.f === fxDemand}">${d.name}</button>`).join('')}</div>
+  <div class="cmp" tabindex="0" role="region" aria-label="Fix comparison table"><table><caption class="note">${[...base.sc.broken].map(esc).join(' and ')} off, ${esc(demandName(fxDemand).toLowerCase())} demand. Small figures: change from Today.</caption>
+  <thead><tr><th scope="col">Result</th>${rows.map(r => `<th scope="col" class="${r === curFix.show ? 'on' : ''}">${r.f.short}</th>`).join('')}</tr></thead>
+  <tbody>${M.map(([label, get, better, f]) => `<tr><th scope="row">${label}</th>${rows.map((r, i) => cell(get, better, f, r, i)).join('')}</tr>`).join('')}</tbody></table></div>
+  <h3>What each fix changes, compared with Today</h3><ul class="verdict">${fixVerdict(rows)}</ul>
+  <div class="seg" role="group" aria-label="Show on the tower"><span class="lbl">Show on the tower</span>${rows.map(r => `<button class="chip" data-fxs="${r.f.key}" aria-pressed="${r === curFix.show}">${r.f.short}</button>`).join('')}</div>
+  <h3>The fixes</h3><ul>${FIXES.slice(1).map(f => `<li><b>${f.short}, ${esc(f.name)}:</b> ${esc(f.what)}${f.key === 'room' ? ` ${syn('synthetic')}` : f.key === 'partners' ? ` A stand-in starts with no load ${syn('assumed')}.` : ` Its capacity is unknown ${syn('no data')}.`}</li>`).join('')}</ul>
+  ${ASSUME()}`;
+}
+const fixesActs = () => `<button class="btn ghost" id="fxTrace">Back to the trace</button>`;
+async function showFixes(){
+  const F = computeFixes(), E = F.show.E;
+  document.getElementById('body').innerHTML = fixesBody(); document.getElementById('acts').innerHTML = fixesActs(); bindBody();
+  if (!api) return;
+  layers(['base', 'pair']);
+  const focus = new Set([...E.sc.broken, ...E.carriers.map(c => isStandin(c.id) ? c.id.slice(8) : c.id)]);
+  await paintEval(E, focus, null);
+  await eClear();
+  await redOff(E);
+  if (F.show.f.key === 'room') for (const [a] of hotPairs) { const pe = pairEdge.get(a); if (pe) { await eColor(pe, C.teal); await eWidth(pe, 4); } }
+  for (const c of E.carriers) if (!isStandin(c.id)) for (const x of c.from) { const pe = pairEdge.get(x); if (pe) { await eColor(pe, c.head < 0 ? C.org : C.grn); await eWidth(pe, 5); } }
+  setLegend(legendFor(E));
+  api.camera.flyToAll({duration:800});
+}
+/* hover and resting callout in these two scenes: the status the model gives each device */
+function traceCtx(){
+  const k = (SCENES[scene] || {}).key;
+  if (k === 'trace' && curTrace) { const s = traceStage(), E = stageEval(s), r = s.E ? s.route : null;
+    return {E, rest:[curTrace.site], lit:[...new Set([...curTrace.path, ...(r ? r.hops.map(hopNode) : []), ...E.sc.broken])]}; }
+  if (k === 'fixes' && curFix) { const E = curFix.show.E;
+    return {E, rest:[...E.sc.broken], lit:[...new Set([...E.sc.broken, ...E.carriers.filter(c => !isStandin(c.id)).map(c => c.id), ...[...E.st].filter(([, s]) => s !== 'primary' && s !== 'off').map(([id]) => id)])]}; }
+  return null;
+}
+function calloutTrace(id, E){
+  const p = N.get(id); if (!p) return id;
+  const s = E.st.get(id), r = E.route.get(id), lines = [STATUS[s].short];
+  if (s === 'over') { const h = r.hops.find(x => x.state === 'over'); lines.push(`${nameOf(h.to)} at ${pct(h.res)} of ${pct(h.cap)}`); }
+  else if (s === 'unknown') { const h = r.hops.find(x => x.state === 'unknown'); lines.push(`${KINDN[h.kind]} to ${nameOf(h.to)}: no capacity data`); }
+  else if (s === 'backup') { const h = r.hops.find(x => x.kind !== 'main'); lines.push(`via ${nameOf(h.to)}, ${KINDN[h.kind]}`); }
+  else if (s === 'dark') lines.push(whyOf(id, E).label);
+  const c = E.carriers.find(x => x.id === id); if (c) lines.push(`Carries ${c.from.join(', ')}: ${pct(c.res)}, headroom ${pctS(c.head)}`);
+  return {title:`${id} · ${ONE[p.type] || p.type}`, lines};
+}
 /* when stepping through parts or steps, scroll the panel so the text for the new one sits in view, above the Previous and Next bar */
 function revealStep(el){
   try{
@@ -6902,17 +7754,47 @@ function bindBody(){
   const rs=document.getElementById('restore'); if(rs) rs.onclick=async()=>{broken=bestDemo; both=false; noBackups=false; await run(showFailover);};
   for(const b of document.querySelectorAll('[data-plan]')) b.onclick=()=>run(()=>planShow(+b.dataset.plan));
   const tb=document.getElementById('toggleB'); if(tb) tb.onclick=async()=>{noBackups=!noBackups; await run(showFailover);};
+  for(const b of document.querySelectorAll('[data-tree]')) b.onclick=()=>run(()=>openTreeFrom(b.dataset.tree));
+  bindTree();
   const bb=document.getElementById('bothBtn'); if(bb) bb.onclick=async()=>{both=!both; await run(showFailover);};
+  /* trace a site */
+  for(const b of document.querySelectorAll('[data-fail]')) b.onclick=()=>{trFail=b.dataset.fail; trPick=null; run(showTrace);};
+  const tbk=document.getElementById('trBk'); if(tbk) tbk.onclick=()=>{trBackupFails=!trBackupFails; trPick=null; run(showTrace);};
+  for(const b of document.querySelectorAll('[data-trd]')) b.onclick=()=>{trDemand=+b.dataset.trd; trPick=null; run(showTrace);};
+  for(const b of document.querySelectorAll('[data-trs]')) b.onclick=()=>{trPick=+b.dataset.trs; run(showTrace);};
+  const tsl=document.getElementById('trSel'); if(tsl){ tsl.disabled=!selected||tierOf(selected)!==3||selected===trSite; tsl.onclick=()=>{trSite=selected; trFail=null; trPick=null; run(showTrace);}; }
+  const tex=document.getElementById('trEx'); if(tex) tex.onclick=()=>{trSite=exampleSite; trFail=null; trBackupFails=false; trDemand=1; trPick=null; run(showTrace);};
+  const tcm=document.getElementById('trCmp'); if(tcm) tcm.onclick=()=>{const t=curTrace||computeTrace(); fxPreset='trace'; fxDemand=t.final.E.sc.demand; fxShow='today'; go(SCENES.findIndex(s=>s.key==='fixes'),true);};
+  /* compare fixes */
+  for(const b of document.querySelectorAll('[data-fxp]')) b.onclick=()=>{fxPreset=b.dataset.fxp; const p=fixPresetList().find(x=>x.key===fxPreset); fxDemand=p?p.demand:1; run(showFixes);};
+  for(const b of document.querySelectorAll('[data-fxd]')) b.onclick=()=>{fxDemand=+b.dataset.fxd; run(showFixes);};
+  for(const b of document.querySelectorAll('[data-fxs]')) b.onclick=()=>{fxShow=b.dataset.fxs; run(showFixes);};
+  const fxt=document.getElementById('fxTrace'); if(fxt) fxt.onclick=()=>go(SCENES.findIndex(s=>s.key==='trace'),true);
+}
+/* the clicked device gets a pill on the tower itself, so the way into its tree is visible without scrolling the panel */
+function syncFocusChip(r){
+  const chip = document.getElementById('focuschip'); if (!chip) return;
+  if (r !== undefined) chip.dataset.txt = r == null ? '' : typeof r === 'string' ? r : [r.title, ...(r.lines || [])].filter(Boolean).join(' · ');
+  const txt = chip.dataset.txt || '', pb = document.getElementById('pickbar');
+  chip.textContent = txt; chip.hidden = !txt || (pb && !pb.hidden) || !!treeRoot;
+}
+function syncPickbar(id){
+  const pb=document.getElementById('pickbar'); if(!pb) return;
+  if(!id || treeRoot===id){ pb.hidden=true; syncFocusChip(); return; }
+  document.getElementById('pickbarText').textContent=id;
+  pb.hidden=false; syncFocusChip();
 }
 function showCard(id){
   const card=document.getElementById('card'); selected=id;
+  syncPickbar(id);
   if(!id){card.className='';card.innerHTML='';bindBody();return}
   const p=N.get(id);
   const rows=[['Type',ONE[p.type]||p.type],['Tier',TIERN[p.tier]],['Segment',SEGN[p.segment]||p.segment],['Region',p.region],['Site',`${p.dc}, rack ${p.rack}`],['Hardware',p.model],['Firmware',p.fw],['Inventory says',p.active?'active':'inactive'],['Active alarms',`${p.activeFaults}${p.critFaults?` (${p.critFaults} critical)`:''}`],['Open tickets',p.openTickets],['Uplinks',`${p.uplinks||0} in the staged twin`],['Google links',p.googleLinks]];
   if(tierOf(id)<2){ const pt=partnerOf(id); rows.push(['Backup partner',pt?`${pt}, at ${LOAD(pt)}% load`:'none']); rows.push(['Load',`${LOAD(id)}% of capacity`]); }
   if(impact.has(id)) rows.push(['If it fails',`${impact.get(id)} devices go dark, ${impactNone.get(id)} with no backups`]);
-  card.innerHTML=`<b>${esc(id)}</b><dl>${rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v??'')}</dd>`).join('')}</dl>`;
-  card.className='on'; bindBody();
+  const nDown=down.get(id).length;
+  card.innerHTML=`<b>${esc(id)}</b><dl>${rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v??'')}</dd>`).join('')}</dl><div class="btns cardacts"><button class="btn" type="button" data-tree="${esc(id)}"${treeRoot===id?' aria-pressed="true"':''}>${treeRoot===id?'Showing what depends on it':'Show what depends on it (2D)'}</button></div>${nDown?'':'<p class="note">No device has an uplink to it in the staged sample.</p>'}`;
+  card.className='on'; bindBody(); revealStep(card);
 }
 async function run(fn){busy++;try{await fn()}catch(e){console.error(e);document.getElementById('err').textContent='Something did not draw: '+e.message}finally{busy--; if(!busy) queueFocus(0);}}
 const rail=document.getElementById('rail');
@@ -6965,7 +7847,7 @@ function closeCoach(){ if(coach.hidden) return; coach.hidden=true; clearInterval
 document.getElementById('coachok').onclick=closeCoach;
 how3d.onclick=()=>{ coach.hidden?openCoach():closeCoach(); };
 coach.addEventListener('pointerdown',e=>{ if(e.target===coach) closeCoach(); });
-document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeCoach(); });
+document.addEventListener('keydown',e=>{ if(e.key!=='Escape') return; { const m=document.getElementById('bvMenu'); if(m&&!m.hidden){ closeBvMenu(); return; } } if(!coach.hidden){ closeCoach(); return; } if(treeRoot) run(()=>exitTree()); });
 function coachOnce(){ let seen=false; try{ seen=localStorage.getItem('twin3dSeen')==='1'; }catch(e){} if(!seen) openCoach(); }
 /* on phones the scene text sits below the tower: a pill on the tower names the scene and takes you to its text */
 const readmore=document.getElementById('readmore'), panelEl=document.getElementById('panel');
@@ -6988,7 +7870,7 @@ async function go(i,user,dir){
   document.getElementById('err').textContent='';
   syncNav();
   bindBody();
-  if(api) await run(async()=>{await reset(); await s.run();});
+  if(api) await run(async()=>{ if(treeRoot) await exitTree(false); await reset(); await s.run();});
 }
 const STEP = s => s.parts ? {list:PARTS, get:()=>part, set:k=>{part=k;}, show:showPart} : s.stages ? {list:STAGES, get:()=>stage, set:k=>{stage=k;}, show:showStage} : null;
 function partIdx(){ const sp=STEP(SCENES[scene]); return sp ? Math.max(0,sp.list.findIndex(x=>x.key===sp.get())) : 0; }
@@ -6997,16 +7879,29 @@ function syncNav(){ const s=SCENES[scene], pb=document.getElementById('prev'), n
   const moreNext=!!sp && i<sp.list.length-1, morePrev=!!sp && i>0;
   nb.textContent=moreNext?'Next '+w:'Next'; pb.textContent=morePrev?'Previous '+w:'Previous';
   pb.disabled=scene===0 && !morePrev; nb.disabled=scene===SCENES.length-1 && !moreNext; }
-function step(dir){ const s=SCENES[scene];
+async function step(dir){ if(treeRoot) await run(()=>exitTree()); const s=SCENES[scene];
   const sp=STEP(s); if(sp){ const j=partIdx()+dir; if(j>=0 && j<sp.list.length){ run(()=>sp.show(sp.list[j].key,true)); return; } }
   go(scene+dir,true,dir); }
+document.getElementById('treebarBtn').onclick=()=>run(()=>exitTree());
+document.getElementById('treebarWhole').onclick=()=>run(()=>treeView(null));
+document.getElementById('bvClose').onclick=()=>run(()=>treeView(null));
+document.getElementById('bvExit').onclick=()=>run(()=>exitTree());
+document.getElementById('bvBack').onclick=()=>run(()=>treeBack());
+document.getElementById('bv3D').onclick=()=>run(()=>treeTo3D());
+document.getElementById('treebar3D').onclick=()=>run(()=>tree3D?treeTo2D():treeTo3D());
+document.addEventListener('pointerdown',e=>{ const m=document.getElementById('bvMenu'); if(m&&!m.hidden&&!m.contains(e.target)) closeBvMenu(); });
+document.getElementById('bvJump').onchange=e=>{ const id=e.target.value; if(!id) return; const body=document.getElementById('bvBody'), band=body.querySelector(`[data-band="${CSS.escape(id)}"]`); if(band){ body.scrollTo({top:Math.max(0,+band.getAttribute('y')*bvZoom-8), behavior:'smooth'}); } const g=body.querySelector(`[data-bv="${CSS.escape(id)}"]`); if(g){ for(const x of body.querySelectorAll('.bvn')) x.classList.toggle('on', x===g); } e.target.value=''; };
+document.getElementById('bvIn').onclick=()=>{ bvZoom=Math.min(2,bvZoom*1.25); applyBvZoom(); };
+document.getElementById('bvOut').onclick=()=>{ bvZoom=Math.max(0.4,bvZoom/1.25); applyBvZoom(); };
+document.addEventListener('keydown',e=>{ if(!treeRoot||e.altKey||e.ctrlKey||e.metaKey) return; if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]')) return; if(e.key===']'){e.preventDefault(); run(()=>stepBranch(1));} else if(e.key==='['){e.preventDefault(); run(()=>stepBranch(-1));} else if(e.key==='0'){e.preventDefault(); run(()=>treeView(null));} });
+document.getElementById('pickbarBtn').onclick=()=>{ const id=selected; if(id) run(async()=>{ await openTree(id); showCard(id); }); };
 document.getElementById('prev').onclick=()=>step(-1);
 document.getElementById('next').onclick=()=>step(1);
 function flashKey(id){ const k=document.getElementById(id); if(!k) return; k.classList.add('hit'); setTimeout(()=>k.classList.remove('hit'),260); }
 document.addEventListener('keydown',e=>{ if(e.altKey||e.ctrlKey||e.metaKey) return; if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]'))return;
   if(e.key==='ArrowRight'){ e.preventDefault(); flashKey('kR'); step(1); }
   if(e.key==='ArrowLeft'){ e.preventDefault(); flashKey('kL'); step(-1); } });
-window.__twin={hover:id=>hoverNode(id),reach,reachStage,STAGES,showStage,newUp,impact,spof,atRisk,riskA,riskB,planUplinks,planPartners,impactNone,unpaired,hotPairs,bestDemo,pairs,SCENES,partnerOf,LOAD,singleHomed,dualHomed,go,showPart,PARTS,pickCat:(c)=>pickCat(c),get api(){return api}};
+window.__twin={to3D:()=>run(()=>treeTo3D()),to2D:()=>run(()=>treeTo2D()),get tree3D(){return tree3D},get selected(){return selected},belowCount:id=>belowCount(id),get treeStack(){return treeStack.slice()},treeView:b=>run(()=>treeView(b)),setExtra:on=>run(()=>setExtra(on)),get treeBranch(){return treeBranch},get hoverId(){return hoverId},openTree:id=>run(()=>openTree(id)),exitTree:()=>run(()=>exitTree()),get treeInfo(){return treeInfo},evaluate,traceSite,whyOf,whyGroups,primaryPath,exampleSite,fixPresets,FIXES,get trace(){return curTrace},get fix(){return curFix},card:id=>showCard(id),hover:id=>hoverNode(id),reach,reachStage,STAGES,showStage,newUp,impact,spof,atRisk,riskA,riskB,planUplinks,planPartners,impactNone,unpaired,hotPairs,bestDemo,pairs,SCENES,partnerOf,LOAD,singleHomed,dualHomed,go,showPart,PARTS,pickCat:(c)=>pickCat(c),get api(){return api}};
 go(0);
 try{const ff=new FontFace('GLNetIcons',`url(${G.iconFont.url})`);ff.load().then(f=>document.fonts.add(f)).catch(()=>{});}catch(e){}
 function tierOfCat(c){const n=G.nodes.find(x=>x.category===c);return n?n.properties.tier:9}
@@ -7016,6 +7911,7 @@ document.getElementById('keylist').innerHTML=Object.keys(ICONS).sort((a,b)=>tier
 
 async function pickCat(c){
   if(!api) return;
+  if(treeRoot){ busy++; try{ await exitTree(false); } finally{ busy--; } }
   keyCat = keyCat===c ? null : c;
   for(const b of document.querySelectorAll('#keylist [data-cat]')) b.setAttribute('aria-pressed', String(b.dataset.cat===keyCat));
   const h=document.querySelector('#keylist .khint');
@@ -7060,7 +7956,7 @@ else try{
       }catch(e){say('Something did not draw: '+e.message)}
     },
     onNodeHover:e=>hoverNode(e&&e.nodeId?e.nodeId:null),
-    onNodeClick:e=>{showCard(e.nodeId); hoverNode(e.nodeId);},
+    onNodeClick:e=>{showCard(e.nodeId); hoverNode(e.nodeId); },
     onBackgroundClick:()=>{showCard(null); hoverNode(null);}
   });
   setTimeout(()=>{
@@ -7101,6 +7997,23 @@ else try{
   if(window.ResizeObserver){ const ro=new ResizeObserver(all); bars.forEach(b=>{ ro.observe(b.el); }); }
   if(window.MutationObserver){ const mo=new MutationObserver(()=>requestAnimationFrame(all)); bars.forEach(b=>mo.observe(b.el,{childList:true,subtree:true,characterData:true,attributes:true})); }
   setTimeout(all,300); all();
+})();
+
+/* phones: a grip at the top of the text panel; drag it up for more room to read, down for more graph. Double-tap puts it back */
+(function(){
+  const grip = document.getElementById('panelgrip'), main = document.querySelector('main'); if (!grip || !main) return;
+  const mq = matchMedia('(max-width: 900px)');
+  let startY = 0, startH = 0, dragging = false;
+  const stageH = () => document.getElementById('stage').getBoundingClientRect().height;
+  const setH = h => { const total = main.getBoundingClientRect().height; h = Math.max(110, Math.min(total - 120, h)); main.style.gridTemplateRows = `${Math.round(h)}px minmax(0,1fr)`; };
+  const done = () => { try { window.dispatchEvent(new Event('resize')); } catch(e){} };
+  grip.addEventListener('pointerdown', e => { if (!mq.matches) return; dragging = true; startY = e.clientY; startH = stageH(); grip.classList.add('drag'); try { grip.setPointerCapture(e.pointerId); } catch(_){} e.preventDefault(); });
+  grip.addEventListener('pointermove', e => { if (dragging) setH(startH + (e.clientY - startY)); });
+  const end = () => { if (!dragging) return; dragging = false; grip.classList.remove('drag'); done(); };
+  grip.addEventListener('pointerup', end); grip.addEventListener('pointercancel', end);
+  grip.addEventListener('dblclick', () => { main.style.gridTemplateRows = ''; done(); });
+  grip.addEventListener('keydown', e => { if (e.key === 'ArrowUp' || e.key === 'ArrowDown'){ e.preventDefault(); setH(stageH() + (e.key === 'ArrowUp' ? -40 : 40)); done(); } });
+  mq.addEventListener && mq.addEventListener('change', () => { if (!mq.matches) main.style.gridTemplateRows = ''; });
 })();
 </script>
 </body>
