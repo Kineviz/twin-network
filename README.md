@@ -13,7 +13,14 @@ Open `index.html` in a browser with WebGL turned on, or view it on GitHub Pages.
 - **Hovering a device:** the device and its direct neighbours stay lit, the rest fades back, and its visible links turn pink. A pulsing ring and a callout name the device and say how many devices would go dark if it failed, with and without backups. This is adapted from the Kineviz.gl "Spotlight one author" example.
 - **Outage scene, pointer off the tower:** the spotlight rests on the switched-off router(s). Only what the failure touches stays lit: the backup partner, the devices that went dark and those running on a backup.
 - **Click or tap:** pins the spotlight, so it also works on touch screens. Clicking empty canvas clears it.
+- **Router and partner both off:** one callout for the pair (both IDs and the combined impact), so the two labels do not stack.
 - **Spin:** while the tower is spinning, it holds still as long as the pointer rests on a device, and resumes once the pointer moves off the devices or leaves the tower. If the spin is switched off with its button, it stays off.
+
+### Find a device
+
+- **Search:** the magnifier in the header (**Find** on wide screens, or `/`) opens a search box. Type part of an ID (`24` finds `EID_000024`), a device type or a region.
+- **Results:** up to 8 matches with icon, type and region; arrow keys and Enter, or tap.
+- **Picking one:** the tower flies to the device, its record opens and the callout names it, as if it had been clicked. An open 2D tree is closed first.
 
 ### Dependency tree: what depends on a device
 - **Ways in:** click a device, then choose **Show what depends on it (2D)**, either in the pill on the tower or in the device's record card.
@@ -37,6 +44,7 @@ Open `index.html` in a browser with WebGL turned on, or view it on GitHub Pages.
   - the panel's *Branches* list, or `[` / `]`, shows one branch on its own, and **Whole tree** or `0` goes back.
 - **Each device's own tree:** next to every node, an **N below ▸** button opens that device's own tree (or the node shows *nothing below*). The same action is in a context menu, opened by right-click, long-press, the Menu key or Shift+F10. **◂ Back to …** returns to the previous tree.
 - **Keyboard:** arrow keys walk the tree: ↑ / ↓ between siblings, ← to the parent, → to the first child. Enter opens the record.
+- **Scroll bars and swipe hint:** vertical and horizontal scroll bars stay visible whenever the tree is bigger than the view. Each time a tree opens bigger than the view, an animated finger shows the swipe toward the hidden part ("Swipe … for more"; "Scroll …" with a mouse) until the reader scrolls.
 
 ### 2D and 3D
 - **See it on the 3D tower:** shows the same traced devices lit up on the tower, everything else faded. **Back to the 2D tree** returns.
@@ -46,6 +54,10 @@ Open `index.html` in a browser with WebGL turned on, or view it on GitHub Pages.
 ### Phones
 - **2D view:** compact layout, with narrower columns and the *N below* button under each label. The 3D view frames the whole traced tree.
 - **While a tree is open:** the bar with *Back to the tower* sits at the top of the view, and the scene's own buttons, legend and device key step aside.
+- **Text panel grip:** drag the grip at the top of the text panel up for more room to read, down for more graph; double-tap resets it.
+- **No double-tap zoom:** double-tapping anywhere on the page no longer zooms it; pinch zoom still works.
+- **One-finger pan:** a finger that lands on a device pans the view instead of dragging the device off its tier. Tapping a device still opens its record.
+- **Callout size:** the callout's ring, line and text are drawn at the size they are set to on high-density screens, with shorter wording, so they fit the narrow canvas.
 
 ## Data
 Everything runs on **sample data**: Google's public Spanner network digital twin sample, with uplinks, backup pairs, loads and second uplinks **staged for the demo**. "Depends on it" is a result of the twin's reachability test, not a statement about any real network.
