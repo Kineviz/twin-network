@@ -7882,6 +7882,7 @@ let peeked=false;
 function peekRail(){ if(peeked) return; peeked=true; railEdges(); if(rail.scrollWidth<=rail.clientWidth+4) return; rail.classList.add('peek'); setTimeout(()=>rail.classList.remove('peek'),2400); }
 /* on narrow screens the device key sits under the tower instead of covering it */
 const keyEl=document.getElementById('key'), stageEl=document.getElementById('stage');
+let glCtx=null; /* the engine's scene and camera, kept for centering a found device */
 const narrow=()=>{try{return window.matchMedia('(max-width: 900px)').matches}catch(e){return false}};
 /* small screens: the device key starts folded on the tower, so it is always there but does not cover it */
 if(narrow()) keyEl.open=false;
@@ -7955,7 +7956,7 @@ document.getElementById('treebarBtn').onclick=()=>run(()=>exitTree());
     hay:[n.id, ONE[n.category]||n.category, p.region, p.dc, p.model].filter(Boolean).join(' ').toLowerCase()}});
   let hits=[], cur=-1;
   function place(){ const h=document.querySelector('header'); const r=h?h.getBoundingClientRect():{bottom:56}; pop.style.top=Math.round(r.bottom+6)+'px'; }
-  function open(){ place(); pop.hidden=false; btn.setAttribute('aria-expanded','true'); q.value=''; render(); setTimeout(()=>q.focus(),0); }
+  function open(){ place(); pop.hidden=false; btn.setAttribute('aria-expanded','true'); q.value=''; render(); q.focus(); }
   function close(back){ pop.hidden=true; btn.setAttribute('aria-expanded','false'); if(back) btn.focus(); }
   function search(t){
     t=t.trim().toLowerCase(); if(!t) return [];
@@ -7985,7 +7986,30 @@ document.getElementById('treebarBtn').onclick=()=>run(()=>exitTree());
     await run(async()=>{
       if(treeRoot) await exitTree(false);
       showCard(e.id);
-      try{ await api.camera.flyToNodes([e.id],{duration:700}); }catch(_){}
+      /* hold the tower still so the found device stays where the camera puts it, and frame it with what it connects to
+         (its uplinks and a few devices below) rather than zooming right onto one node */
+      try{ setSpin(false); }catch(_){}
+      /* the camera aims at where the device is at the moment the move starts: let the spin come to rest first, or it
+         keeps turning the tower and the device drifts off the aim point */
+      await sleep(450);
+      /* centre the device itself. flyToNodes reads the layout engine's own positions, which differ from the tiers the
+         devices are pinned to, so it aims beside the device; aim at the pinned position instead, keeping about the current
+         distance (not closer than a reading distance, not farther than the whole tower) */
+      /* the engine keeps re-framing the whole tower ("auto fit") until someone first touches, clicks or scrolls the canvas,
+         which pulled the camera back off the found device on a computer, where the pointer only hovers. Tell it the
+         reader has taken over the camera (the same signal a first click gives) */
+      try{ glCtx && glCtx.container && glCtx.container.dispatchEvent(new Event('touchstart')); }catch(_){}
+      let done=false;
+      try{
+        const p=api.layout.getPosition(e.id), cs=glCtx&&glCtx.cloudScene;
+        if(p && cs){
+          cs.updateMatrixWorld(true);
+          const w=new cs.position.constructor(p.x,p.y,p.z).applyMatrix4(cs.matrixWorld);
+          const z=Math.max(-110, Math.min(-60, w.z));
+          await api.camera.flyToPosition({x:p.x,y:p.y,z:p.z},{offset:z,duration:700}); done=true;
+        }
+      }catch(_){}
+      if(!done){ try{ await api.camera.flyToNodes([e.id],{duration:700}); }catch(_){} }
     });
     hoverNode(e.id);
   }
@@ -8064,9 +8088,22 @@ else try{
     pixelRatio:Math.min(window.devicePixelRatio||1, narrow()?1.5:2),
     minimap:false,
     onReady:async(ctx)=>{const a=ctx&&ctx.api; if(!a){say('The graph engine started without its controls.');return}
+      glCtx=ctx;
       /* touch screens: a finger that lands on a device pans the view instead of picking the device up and dragging it
          off its tier, which is why a one-finger pan sometimes did nothing. (Set here: the mount-time drag:false option also changes the first framing.) */
       try{ if(matchMedia('(hover: none) and (pointer: coarse)').matches && ctx.interaction && ctx.interaction.drag) ctx.interaction.drag.enabled=false; }catch(e){}
+      /* with device dragging off, iOS no longer reported a tap on a device as a click, so taps did not pick devices.
+         Recognise the tap here: one finger, down and up within a short time and a few pixels, then pick what is under it */
+      try{ if(matchMedia('(hover: none) and (pointer: coarse)').matches && ctx.interaction && ctx.renderer){
+        const cv=ctx.renderer.domElement, I=ctx.interaction, downs=new Map(); let multi=false;
+        cv.addEventListener('pointerdown',e=>{ if(e.pointerType==='mouse') return; downs.set(e.pointerId,{x:e.clientX,y:e.clientY,t:Date.now()}); if(downs.size>1) multi=true; },{passive:true});
+        const up=e=>{ const d=downs.get(e.pointerId); downs.delete(e.pointerId); if(!d) return; const wasMulti=multi; if(!downs.size) multi=false;
+          if(e.type!=='pointerup' || wasMulti || Date.now()-d.t>600 || Math.hypot(e.clientX-d.x,e.clientY-d.y)>10) return;
+          let hit=null; try{ const m=I.getMousePosition(e); const r=I.picker.pick(m.x,m.y); if(r&&r.type==='node'&&r.picked) hit=r.nodeId; }catch(_){}
+          if(!hit) return;
+          setTimeout(()=>{ if(selected!==hit){ showCard(hit); } hoverNode(hit); },90); };
+        cv.addEventListener('pointerup',up,{passive:true}); cv.addEventListener('pointercancel',up,{passive:true});
+      } }catch(e){}
       api=a; const l=document.getElementById('loading'); if(l) l.remove();
       try{
         await api.style.setRelationshipColor('UPLINK','#4a63d8'); await api.style.setRelationshipColor('CORE_MESH','#9fb0ff'); await api.style.setRelationshipColor('TRACE',C.yel); await api.style.setRelationshipColor('BACKUP_PAIR','#6be39a');
@@ -8124,6 +8161,7 @@ else try{
   }
   function hideHint(now){ clearTimeout(hintTimer); if(!hint.classList.contains('on')) return; hint.classList.add('fade'); setTimeout(()=>{hint.classList.remove('on','fade')}, now?0:350); }
   function showHint(){
+    if(!coarse.matches) return; /* the finger is a touch-screen hint; a mouse already shows the scroll bars */
     const {ov,oh}=place(); if(!ov&&!oh) return;
     /* the finger drags the way a finger moves to reveal the rest: up to see below, left to see to the right */
     const d=46;

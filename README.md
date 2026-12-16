@@ -20,7 +20,7 @@ Open `index.html` in a browser with WebGL turned on, or view it on GitHub Pages.
 
 - **Search:** the magnifier in the header (**Find** on wide screens, or `/`) opens a search box. Type part of an ID (`24` finds `EID_000024`), a device type or a region.
 - **Results:** up to 8 matches with icon, type and region; arrow keys and Enter, or tap.
-- **Picking one:** the tower flies to the device, its record opens and the callout names it, as if it had been clicked. An open 2D tree is closed first.
+- **Picking one:** the tower stops spinning and the camera centres on the device, its record opens and the callout names it, as if it had been clicked. An open 2D tree is closed first.
 
 ### Dependency tree: what depends on a device
 - **Ways in:** click a device, then choose **Show what depends on it (2D)**, either in the pill on the tower or in the device's record card.
@@ -44,7 +44,7 @@ Open `index.html` in a browser with WebGL turned on, or view it on GitHub Pages.
   - the panel's *Branches* list, or `[` / `]`, shows one branch on its own, and **Whole tree** or `0` goes back.
 - **Each device's own tree:** next to every node, an **N below ▸** button opens that device's own tree (or the node shows *nothing below*). The same action is in a context menu, opened by right-click, long-press, the Menu key or Shift+F10. **◂ Back to …** returns to the previous tree.
 - **Keyboard:** arrow keys walk the tree: ↑ / ↓ between siblings, ← to the parent, → to the first child. Enter opens the record.
-- **Scroll bars and swipe hint:** vertical and horizontal scroll bars stay visible whenever the tree is bigger than the view. Each time a tree opens bigger than the view, an animated finger shows the swipe toward the hidden part ("Swipe … for more"; "Scroll …" with a mouse) until the reader scrolls.
+- **Scroll bars and swipe hint:** vertical and horizontal scroll bars stay visible whenever the tree is bigger than the view. Each time a tree opens bigger than the view, on touch screens an animated finger shows the swipe toward the hidden part ("Swipe … for more") until the reader scrolls.
 
 ### 2D and 3D
 - **See it on the 3D tower:** shows the same traced devices lit up on the tower, everything else faded. **Back to the 2D tree** returns.
@@ -56,7 +56,7 @@ Open `index.html` in a browser with WebGL turned on, or view it on GitHub Pages.
 - **While a tree is open:** the bar with *Back to the tower* sits at the top of the view, and the scene's own buttons, legend and device key step aside.
 - **Text panel grip:** drag the grip at the top of the text panel up for more room to read, down for more graph; double-tap resets it.
 - **No double-tap zoom:** double-tapping anywhere on the page no longer zooms it; pinch zoom still works.
-- **One-finger pan:** a finger that lands on a device pans the view instead of dragging the device off its tier. Tapping a device still opens its record.
+- **One-finger pan:** a finger that lands on a device moves the view instead of dragging the device off its tier. A quick tap on a device still selects it and opens its record.
 - **Callout size:** the callout's ring, line and text are drawn at the size they are set to on high-density screens, with shorter wording, so they fit the narrow canvas.
 
 ## Data
